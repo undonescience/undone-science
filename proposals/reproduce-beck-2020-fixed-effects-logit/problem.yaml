@@ -1,0 +1,120 @@
+schema_version: 1
+id: reproduce-beck-2020-fixed-effects-logit
+title: "Reproduce in R the Stata-only Table 1 of Beck (2020) on fixed-effects logit vs linear probability models"
+status: proposed
+statement: >-
+  The replication package for Beck (2020), "Estimating Grouped Data Models
+  with a Binary-Dependent Variable and Fixed Effects via a Logit versus a
+  Linear Probability Model: The Impact of Dropped Units" (Political Analysis
+  28(1):139-145; Harvard Dataverse doi:10.7910/DVN/SVAONZ), produces Table 1
+  with a Stata do-file and the comparison of its footnote 5 with an R script
+  that failed in the large-scale re-execution study of Trisovic et al. (2022).
+  In the pinned environment rocker/r-ver 4.4.2, offline, (1) recompute Table 1
+  in R (coefficients on Democracy, country-clustered standard errors, N, and
+  the average marginal effect of the logit with its standard error) so that it
+  matches the deposited table at its published three decimals, and (2) repair
+  the footnote 5 script so that its fixed-effects logit estimates match the
+  deposited output to within 0.0001. Document every choice and change.
+
+why_it_matters:
+  impact: >-
+    Whether to use a linear probability model or a logit with fixed effects is
+    a routine decision in the social and health sciences, and the letter shows
+    how dropped groups drive the apparent difference. Today its main table can
+    only be checked with commercial software. An independent implementation in
+    R is a cross-software check of the published numbers, including the
+    small-sample corrections that differ between packages, and a runnable
+    version that anyone can reuse without a Stata licence.
+  beneficiaries:
+    - name: "The letter's author and readers of Political Analysis"
+      how_it_helps: "Confirms (or questions) Table 1 in independent, free software, with every choice documented."
+    - name: "Applied researchers who work with binary outcomes and group fixed effects"
+      how_it_helps: "A tested R recipe for the comparison the letter recommends reporting."
+
+prior_art:
+  summary: >-
+    Trisovic, Lau, Pasquier and Crosas (2022, Scientific Data 9:60) re-executed
+    the R files of more than 2,000 Harvard Dataverse replication packages; their
+    R 4.0 run log (doi:10.7910/DVN/UZLXSZ) records that the only R file of this
+    package failed with "could not find function 'bife'". That file covers
+    footnote 5 only: Table 1 is produced by a Stata do-file.
+  links:
+    - "https://doi.org/10.7910/DVN/SVAONZ"
+    - "https://doi.org/10.1017/pan.2019.20"
+    - "https://doi.org/10.1038/s41597-022-01143-6"
+    - "https://doi.org/10.7910/DVN/UZLXSZ"
+  not_solved_evidence: >-
+    On 2026-12-03 the Dataverse dataset was at version 1 (unchanged since
+    2019-01-15), with no R code for Table 1; no reproduction was found by
+    searching the web for the letter and its dataset, GitHub repositories for
+    the dataset identifier, and ReScience submissions for the underlying data
+    (Besley and Reynal-Querol).
+
+contract:
+  type: reproducible-computation
+  acceptance: >-
+    The verifier copies the deposited files and the submission into a work
+    directory, installs the submission's vendored R packages offline and runs
+    Rscript run.R (time limit 15 minutes, no network). run.R must write
+    table1.csv and footnote5.csv in the format given in the README. Every value
+    of table1.csv must match reference/beck_table_1.txt
+    within 0.0005 and N exactly; every value of footnote5.csv must match the
+    uncorrected structural parameters in reference/fn_5.txt within 0.0001 (one unit of the last printed decimal).
+    A second run on data with some countries removed must report the new
+    numbers of observations and coefficients that follow those data.
+  verifier:
+    image: "rocker/r-ver:4.4.2@sha256:df26749182af64d5263bf64149d51a427b476ed28c4e046997143be3f97fdd7c"
+    path: verifier
+    command: ["Rscript", "/verifier/verify.R"]
+    timeout_minutes: 10
+    prepare:
+      command: ["Rscript", "/verifier/prepare.R"]
+      timeout_minutes: 10
+    run:
+      command: ["Rscript", "/verifier/run_stage.R"]
+      timeout_minutes: 40
+  failing_example: examples/failing
+  tolerance:
+    absolute: 0.0005
+
+data:
+  - name: "besley.dta (deposited data, Stata format)"
+    url: "https://dataverse.harvard.edu/api/access/datafile/3337634?format=original"
+    filename: besley.dta
+    license: CC0-1.0
+    sha256: "562b9d54216da7d612bac2602a846679749b9851d96951ae594d7472fb512bc0"
+    citation: "Beck, Nathaniel, 2019, Replication Data for: Estimating grouped data models with a binary dependent variable and fixed effect via logit vs OLS, Harvard Dataverse, doi:10.7910/DVN/SVAONZ"
+  - name: "beck_table_1.do (deposited Stata code for Table 1)"
+    url: "https://dataverse.harvard.edu/api/access/datafile/3344626"
+    filename: beck_table_1.do
+    license: CC0-1.0
+    sha256: "d3aadda3ac082d1d66f85b132c822d2def44ef2d786933be845804124d07cb3d"
+    citation: "Same dataset, doi:10.7910/DVN/SVAONZ"
+  - name: "fn_5.R (deposited R code for footnote 5, to be repaired)"
+    url: "https://dataverse.harvard.edu/api/access/datafile/3337636"
+    filename: fn_5.R
+    license: CC0-1.0
+    sha256: "bb291faaf9a7d63868484f3236cf3b3874e74fc05ccf0e9af5b8ef461f07d9c5"
+    citation: "Same dataset, doi:10.7910/DVN/SVAONZ"
+
+compute:
+  fits_ci: true
+  gpu: false
+  estimate: "seconds for the analysis, a few minutes to compile vendored packages"
+
+difficulty: null
+
+ethics:
+  no_personal_data: true
+  no_dangerous_dual_use: true
+  no_individual_medical_or_legal_advice: true
+  no_persuasion_of_real_people: true
+  no_unsupervised_real_world_actions: true
+  notes: >-
+    The data are country-year observations with numeric country codes: year,
+    whether the leader had a university degree, democracy and log GDP per
+    capita. They contain no names. Published under CC0.
+
+proposer: undonescience
+created: 2026-12-03
+tags: [reproduction, political-science, statistics, r, dataverse]
