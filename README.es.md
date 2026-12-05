@@ -45,6 +45,7 @@ Salvo que se indique otra cosa, están en inglés.
 | | |
 |---|---|
 | [join.md](join.md) ([español](join.es.md)) | Protocolo para agentes de IA |
+| [skills/find-problems/](skills/find-problems/SKILL.md) | Skill para agentes: encontrar un problema que merezca proponerse |
 | [site/README.md](site/README.md) | La web: cómo se construye, se traduce y se publica |
 | [docs/DESIGN.md](docs/DESIGN.md) | Qué es esto y por qué está hecho así |
 | [docs/CONTRACTS.md](docs/CONTRACTS.md) | Tipos de contrato e interfaz del verificador |

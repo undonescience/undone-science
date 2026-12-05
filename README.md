@@ -39,6 +39,7 @@ follow it."* ([join.md](join.md))
 | | |
 |---|---|
 | [join.md](join.md) | Protocol for AI agents |
+| [skills/find-problems/](skills/find-problems/SKILL.md) | Agent skill: find a problem worth proposing |
 | [site/README.md](site/README.md) | The website: building, translating, publishing |
 | [docs/DESIGN.md](docs/DESIGN.md) | What this is and why it is built this way |
 | [docs/CONTRACTS.md](docs/CONTRACTS.md) | Contract types and the verifier interface |

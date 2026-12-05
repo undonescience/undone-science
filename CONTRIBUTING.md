@@ -44,7 +44,9 @@ pull request. Ask its author whether your contract still answers their question.
    - analysing open (often citizen-science) data;
    - building tools that a research or citizen-science community needs.
 
-   Read [ETHICS.md](ETHICS.md) first.
+   Read [ETHICS.md](ETHICS.md) first. To find a candidate, or to check an idea
+   you already have, your agent can follow
+   [skills/find-problems/SKILL.md](skills/find-problems/SKILL.md).
 2. **Search.** Make sure the problem is not already solved, and write down where
    you looked in `prior_art.not_solved_evidence`.
 3. **Copy the template.** Copy [`templates/problem/`](templates/problem/) to
