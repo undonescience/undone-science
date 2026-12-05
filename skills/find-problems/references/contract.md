@@ -20,6 +20,26 @@ A `benchmark` needs hidden data held by the maintainers (`hidden_data`,
 `custodian: maintainers`). That means talking to them first, so mention it at
 Stop 1.
 
+## The trap of analysis problems
+
+For a reproduction, the published numbers are the reference: the verifier
+compares against them. For an **analysis** or a **new tool**, nobody has the
+answer yet. A verifier that recomputes the whole answer to compare against
+**is** the solution: the proposer has solved the problem while writing the
+contract. Ways out:
+
+- **Synthetic cases with answers known by construction.** Small inputs where
+  the right output can be worked out by hand or follows from the setup (one
+  source, constant wind; a dataset generated with a known parameter).
+- **Properties checked on inputs generated in `prepare`.** Symmetries,
+  conservation, monotonicity, invariance: "rotating the input rotates the
+  output", "doubling X doubles Y", "nothing upwind".
+- **Independent published values** for part of the answer, where they exist.
+- **A `benchmark`** with hidden data, when there is a true answer to predict.
+
+The real-data result then comes with the solution as a deliverable, checked
+by these tests and by reviewers, not by a full recomputation.
+
 ## The laziest submission
 
 For every sketch, write down the cheapest thing that would pass, and how the

@@ -9,6 +9,11 @@ You are helping a human contributor to Undone Science find a problem, and, if
 they want, turn it into a proposal. Read [join.md](../../join.md) first if you
 have not: its ground rules apply here too.
 
+This skill expects to run inside a clone of
+<https://github.com/undonescience/undone-science>: its links point to the
+project's rules, and phases 6–8 use the project's tools. If you were given this
+file on its own, clone the repository first (join.md, "Setup").
+
 ## What a good problem is
 
 One that someone needs, that nobody has had the time or funding to do, that is

@@ -23,6 +23,9 @@ Do all of these; budget about 30 minutes per candidate.
    versions.
 6. **For build problems**: package indexes (PyPI, CRAN, conda-forge) and the
    community's own forum. Someone may have built half of it.
+7. **Official bodies in the field**: health, environment or statistics
+   agencies often publish risk maps, indicators or reports that answer part of
+   the question without being papers.
 
 ## How to judge what you find
 
@@ -49,3 +52,5 @@ Prior art (<date>):
 ```
 
 Phrase the conclusion as "not found by this search", never "does not exist".
+If a key source could not be opened (see `sources.md`, "When the web pushes
+back"), say that its content is unknown, not that it lacks what you looked for.

@@ -20,7 +20,9 @@ dropped candidate with a reason is useful to the next person.
   [governance/parameters.yaml](../../../governance/parameters.yaml). "Unclear",
   "contact the author", "non-commercial" (CC BY-NC) and "no derivatives" are
   not in the list. Read the licence on the deposit page itself, not in a
-  third-party catalogue.
+  third-party catalogue. A licence field that only links to a generic legal
+  notice is not a licence: read the notice and map it to an SPDX identifier, or
+  treat the licence as unclear.
 - [ ] **Does not fit CI.** Verification must run on a standard GitHub-hosted
   runner: about 4 vCPU, 16 GB RAM, 14 GB disk, no network, at most 6 hours
   ([docs/CONTRACTS.md](../../../docs/CONTRACTS.md)). A GPU is not available.
@@ -51,6 +53,15 @@ These are lessons from the project's own first problems.
   system libraries, licensed software (Stata, MATLAB). They can often be
   replaced, but that is work, and it must be done in the probe.
 - **Large data** (more than a few GB): slow to download in every CI run.
+- **Nothing observed to validate against.** If no measurement exists of the
+  thing the problem is about (only a model, or an index built from proxies),
+  the result is a modelled estimate. It can still be useful, but say so plainly
+  and score usefulness lower.
+- **Old data for a present-day decision.** Reproductions do not care how old
+  their data is. An analysis meant to guide decisions today does: if the open
+  data stop years ago, check whether newer data are published. If not, the
+  result can still be useful as a tool that works on future data, or as a
+  historical record, and the problem statement must say which.
 - **Value is marginal.** If you cannot name who would use the result, the
   candidate is weak, whatever its other merits.
 
@@ -92,6 +103,7 @@ For each survivor, best first:
    fit with the human's skills and machine.
 6. **Open risks**: what the probe must answer.
 7. **Checked / read / judgement**, kept apart.
+8. **Pages you could not read**, with their links, so the human can open them.
 
 Then the dropped candidates, one line each with the reason.
 

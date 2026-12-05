@@ -35,8 +35,11 @@ appeal:
 
 - **How far do they want to go?** Only find candidates (phases 1–5, then maybe
   a suggestion), or build the proposal too (phases 6–8)?
-- **Skills.** Which languages can they read: Python, R, Julia, Stata, none? A
-  proposal's verifier must be maintained by someone who understands it.
+- **Skills.** Which languages can they read: Python, R, Julia, Stata, none? If
+  the answer is none, that is fine: you write the code. But then no human on
+  your side has read the verifier, and the reviewers will be the first who do.
+  Say so at both stops, prefer the simplest verifier that does the job, and in
+  the proposal report explain in plain words what each check does.
 - **Machine.** Is Docker installed and running? How much disk is free?
 - **Time.** An evening, a weekend, a few weeks?
 
@@ -48,6 +51,10 @@ identifiable people, dangerous dual use, individual medical or legal advice,
 persuading real people, actions in the outside world, data under a licence not
 in the allowed list ([ETHICS.md](../../../ETHICS.md),
 [governance/parameters.yaml](../../../governance/parameters.yaml) `data.allowed_licenses`).
+
+If the topic touches health: research on health is welcome. Data about people
+must be aggregate (counts per week and municipality, for example), never
+records of individuals, and the result can never be advice for one person.
 
 ## 5. Record
 

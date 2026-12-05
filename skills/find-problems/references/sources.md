@@ -33,13 +33,34 @@ places where its data and its open questions live:
    public bodies publishing open data (national statistics offices,
    data.europa.eu, datos.gob.es, meteorological services), associations. Their
    forums and reports often say what they wish someone would compute.
-4. **Replication registries**, to find results that were never reproduced and to
+4. **Data papers**: articles whose only purpose is to describe a dataset
+   (*Scientific Data*, *Data in Brief*, *ZooKeys* and *Biodiversity Data
+   Journal* data papers, *Earth System Science Data*). They state the licence,
+   the coverage and the known limits, which saves most of the screening.
+5. **Aggregators with an API.** For ecology and biodiversity, GBIF lists
+   monitoring and sampling-event datasets with their licence
+   (`https://api.gbif.org/v1/dataset/search?q=<species or topic>`). For any field,
+   OpenAlex and Crossref find papers, and Zenodo and Dataverse have search APIs.
+6. **Replication registries**, to find results that were never reproduced and to
    learn which ones already were: ReScience C, the FORRT Replication Database,
    the Institute for Replication.
 
 Write every new source you found useful into `notes.md`, with one line on what
 it holds. If a source is good, mention it in the final report: the human may
 want to tell the maintainers about it.
+
+### When the web pushes back
+
+- Many publisher and repository pages block automated reading (bot checks,
+  403 errors, captchas). Try the repository's API first: Dataverse
+  (`/api/datasets/:persistentId/?persistentId=doi:<doi>` gives the licence and the
+  file list), GBIF, Zenodo, OpenAlex. Direct download links often work when the
+  landing page does not.
+- Keep a list of the pages you could not read and why. Give it to the human at
+  Stop 1: they can open them in their own browser in a minute.
+- A search engine may refuse a harmless query by mistake. Rephrase it once,
+  then move on and note it. Never present something you could not read as
+  checked.
 
 ## Surprise mode: standing sources
 
