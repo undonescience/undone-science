@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import { href, localeOf, localePaths } from '../../i18n';
 import { participate } from '../../i18n/participate';
 import { suggestionTexts } from '../../i18n/suggestions';
+import { findTexts } from '../../i18n/find';
 import { REPO_URL } from '../../lib/repo';
 
 export const getStaticPaths = () => localePaths();
@@ -29,6 +30,7 @@ const fields: { name: string; label: string; help?: string; required: boolean }[
     <p class="lead">{s.lead}</p>
     <p><a href={href(locale, 'start/')}>{t.entry.guide}</a></p>
     <p><a href={href(locale, 'suggestions/')}>{help.list.link}</a></p>
+    <p>{findTexts(locale).suggestHint} <a href={href(locale, 'find/')}>{findTexts(locale).title}</a></p>
 
     <section class="panel summary-panel" aria-labelledby="fits">
       <h2 id="fits">{help.fits.title}</h2>

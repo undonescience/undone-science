@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Command from '../../components/Command.astro';
 import { dictionary, href, localeOf, localePaths } from '../../i18n';
 import { participate } from '../../i18n/participate';
+import { findTexts } from '../../i18n/find';
 import { fileUrl, issuesUrl, params, REPO_URL } from '../../lib/repo';
 
 export const getStaticPaths = () => localePaths();
@@ -55,6 +56,7 @@ const setup = [
       <div class="card">
         <h2>{t.join.proposeTitle}</h2>
         <p>{t.join.proposeText}</p>
+        <p><a href={href(locale, 'find/')}>{findTexts(locale).cardLink}</a></p>
         <p><a href={fileUrl('CONTRIBUTING.md#proposing-a-problem')}>{t.join.proposeLink}</a></p>
       </div>
       <div class="card">

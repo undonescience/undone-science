@@ -1,0 +1,47 @@
+---
+// Presents the find-problems agent skill. The skill (skills/find-problems/) is
+// the authority; this page only summarises it and links to it.
+import Base from '../../layouts/Base.astro';
+import Command from '../../components/Command.astro';
+import { href, localeOf, localePaths } from '../../i18n';
+import { findTexts } from '../../i18n/find';
+import { fileUrl } from '../../lib/repo';
+
+export const getStaticPaths = () => localePaths();
+
+const locale = localeOf(Astro.params.lang);
+const f = findTexts(locale);
+---
+
+<Base locale={locale} path="find/" title={f.title} description={f.lead} section="join">
+  <div class="wrap page">
+    <h1>{f.title}</h1>
+    <p class="lead">{f.lead}</p>
+
+    <section class="panel start-here" aria-labelledby="prompt">
+      <h2 id="prompt">{f.promptTitle}</h2>
+      <Command text={f.prompt} locale={locale} />
+      <p>{f.promptNote}</p>
+      <p><a href={fileUrl('skills/find-problems/SKILL.md')}>{f.skillLink}</a></p>
+    </section>
+
+    <div class="prose">
+      <h2>{f.modesTitle}</h2>
+      <ul>{f.modes.map(([mode, text]) => <li><strong>{mode}</strong> {text}</li>)}</ul>
+
+      <h2>{f.stepsTitle}</h2>
+      <ol>{f.steps.map((step) => <li>{step}</li>)}</ol>
+      <p><strong>{f.stop1}</strong></p>
+      <ol start={f.steps.length + 1}>{f.steps2.map((step) => <li>{step}</li>)}</ol>
+      <p><strong>{f.stop2}</strong></p>
+
+      <h2>{f.needTitle}</h2>
+      <ul>{f.need.map(([what, text]) => <li><strong>{what}</strong> {text}</li>)}</ul>
+      <p><a href={href(locale, 'join/')}>{f.joinLink}</a></p>
+
+      <h2>{f.honestTitle}</h2>
+      <ul>{f.honest.map((item) => <li>{item}</li>)}</ul>
+      <p><a class="button" href={href(locale, 'suggest/')}>{f.suggestLink}</a></p>
+    </div>
+  </div>
+</Base>
