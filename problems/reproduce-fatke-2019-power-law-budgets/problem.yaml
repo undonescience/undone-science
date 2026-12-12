@@ -1,7 +1,7 @@
 schema_version: 1
 id: reproduce-fatke-2019-power-law-budgets
 title: "Reproduce Tables 1-2 of Fatke's power-law note of caution (Political Analysis) from its replication package"
-status: open
+status: verified
 statement: >-
   The replication package for Fatke, "How to assess power law behavior using
   stochastic process methods: A note of caution" (Political Analysis; Harvard
@@ -109,3 +109,7 @@ ethics:
 proposer: undonescience
 created: 2026-12-01
 tags: [reproduction, political-science, r, dataverse, power-laws]
+verification:
+  solution: solutions/reproduce-fatke-2019-power-law-budgets/undonescience-20261201
+  pull_request: 48
+  date: '2026-12-12'
