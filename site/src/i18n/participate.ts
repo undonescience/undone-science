@@ -1,9 +1,6 @@
 // Text of the pages for people who do not program: the guide, the suggestion
 // form and the review helper.
-import { params } from '../lib/repo';
 import type { Locale } from '.';
-
-const { reviewer, reputation } = params;
 
 const en = {
   entry: {
@@ -25,7 +22,7 @@ const en = {
       'Stay signed in, and come back to this site.',
     ],
     accountLink: 'Create a GitHub account',
-    accountNote: 'One person, one account. Using several accounts to count more than once leads to a ban.',
+    accountNote: 'One person, one account.',
     chooseTitle: '2. Choose how to help',
     suggestText: 'You know of a question nobody is answering, or a tool a community needs. You answer a few questions, tick two boxes on GitHub and press the green button (“Create”).',
     reviewText: 'You read a short summary of a proposal and say what looks wrong or unclear. This site writes the comment for you; you copy it, paste it on GitHub and press “Comment”.',
@@ -36,8 +33,6 @@ const en = {
       'A suggestion is not yet a proposal. Someone has to turn it into one with a rule a machine can check, and there is no guarantee or deadline for that.',
       'To change what you wrote, use the “…” menu next to it and choose “Edit”.',
     ],
-    limitsTitle: 'What a new account cannot do yet',
-    limits: `Approving a proposal, which counts towards admitting it, needs an established reviewer: an account at least ${reviewer.min_account_age_days} days old, at least ${reviewer.min_accepted_contributions} accepted contribution and reputation of at least ${reviewer.min_reputation}. You can get there without programming: each suggestion of yours that becomes an admitted problem is an accepted contribution and earns ${reputation.suggestion_points} points. Suggesting, asking, commenting and raising an ethics objection are open to everyone from the first day.`,
     careTitle: 'Before you write',
     care: 'Do not include personal data, yours or anyone else’s. Be kind: the code of conduct applies.',
     conduct: 'Code of conduct',
@@ -70,25 +65,17 @@ const en = {
       'trivial-or-gameable': ['It could be passed by cheating', 'Someone could meet the rule without really solving the problem.'],
       ethics: ['There is an ethical problem', 'Personal data, danger, or something in the list of what is not accepted.'],
       question: ['I have a question', 'Something you would like the proposer to answer.'],
-      support: ['It looks right to me', 'A comment in favour. It is not an approval and does not count as one.'],
-      approve: ['Approve it', 'Counts towards admission.'],
+      support: ['It looks right to me', 'A comment in favour.'],
     },
-    established: `I am an established reviewer (account at least ${reviewer.min_account_age_days} days old, ${reviewer.min_accepted_contributions} accepted contribution, reputation ${reviewer.min_reputation}) or a maintainer.`,
     text: 'Explain it in your own words',
     link: 'Link to the published result',
-    difficulty: 'Difficulty you suggest, from 1 (easy) to 10 (very hard)',
     make: 'Write my comment',
     resultTitle: 'Your comment',
-    blocks: 'This comment is an objection: it stops the admission until a maintainer has answered it. Send it only if you mean that.',
+    blocks: 'This comment is an objection: it stops the admission until it is settled. Send it only if you mean that.',
     steps: [
       'Press “Copy” (or select the text and copy it).',
       'Open the discussion on GitHub with the button below.',
       'Go to the bottom, paste into the text box and press “Comment”.',
-    ],
-    prSteps: [
-      'Press “Copy” (or select the text and copy it).',
-      'Open the pull request on GitHub, then “Files changed” and “Review changes”.',
-      'Paste, choose “Approve” and submit the review.',
     ],
     open: 'Open the discussion on GitHub',
     noScript: 'Without JavaScript, write your comment directly on GitHub. To stop the admission, start it with “OBJECTION: unclear”, “OBJECTION: already-solved”, “OBJECTION: trivial-or-gameable” or “OBJECTION: ethics”; otherwise just write it.',
@@ -118,7 +105,7 @@ const es: Participate = {
       'Deja la sesión iniciada y vuelve a esta web.',
     ],
     accountLink: 'Crear una cuenta de GitHub',
-    accountNote: 'Una persona, una cuenta. Usar varias para contar más de una vez supone la expulsión.',
+    accountNote: 'Una persona, una cuenta.',
     chooseTitle: '2. Elige cómo ayudar',
     suggestText: 'Conoces una pregunta que nadie está respondiendo, o una herramienta que necesita un colectivo. Respondes unas preguntas, marcas dos casillas en GitHub y pulsas el botón verde («Create»).',
     reviewText: 'Lees un resumen corto de una propuesta y dices qué ves mal o poco claro. Esta web te redacta el comentario; lo copias, lo pegas en GitHub y pulsas «Comment».',
@@ -129,8 +116,6 @@ const es: Participate = {
       'Una sugerencia todavía no es una propuesta. Alguien tiene que convertirla en una con una regla que una máquina pueda comprobar, y no hay garantía ni plazo para ello.',
       'Para cambiar lo que escribiste, usa el menú «…» que está a su lado y elige «Edit».',
     ],
-    limitsTitle: 'Lo que todavía no puede hacer una cuenta nueva',
-    limits: `Aprobar una propuesta, que cuenta para admitirla, exige ser revisor consolidado: una cuenta con al menos ${reviewer.min_account_age_days} días, al menos ${reviewer.min_accepted_contributions} contribución aceptada y una reputación de ${reviewer.min_reputation} o más. Se puede llegar sin programar: cada sugerencia tuya que acabe en un problema admitido cuenta como contribución aceptada y da ${reputation.suggestion_points} puntos. Sugerir, preguntar, comentar y objetar por motivos éticos puede hacerlo cualquiera desde el primer día.`,
     careTitle: 'Antes de escribir',
     care: 'No incluyas datos personales, tuyos ni de nadie. Sé amable: se aplica el código de conducta.',
     conduct: 'Código de conducta (en inglés)',
@@ -163,25 +148,17 @@ const es: Participate = {
       'trivial-or-gameable': ['Se podría superar haciendo trampa', 'Alguien podría cumplir la regla sin resolver de verdad el problema.'],
       ethics: ['Tiene un problema ético', 'Datos personales, algún peligro o algo de la lista de lo que no se admite.'],
       question: ['Tengo una pregunta', 'Algo que te gustaría que respondiera quien lo propone.'],
-      support: ['Me parece bien', 'Un comentario a favor. No es una aprobación ni cuenta como tal.'],
-      approve: ['Aprobarla', 'Cuenta para su admisión.'],
+      support: ['Me parece bien', 'Un comentario a favor.'],
     },
-    established: `Soy revisor consolidado (cuenta con al menos ${reviewer.min_account_age_days} días, ${reviewer.min_accepted_contributions} contribución aceptada, reputación ${reviewer.min_reputation}) o responsable del proyecto.`,
     text: 'Explícalo con tus palabras',
     link: 'Enlace al resultado publicado',
-    difficulty: 'Dificultad que propones, de 1 (fácil) a 10 (muy difícil)',
     make: 'Redactar mi comentario',
     resultTitle: 'Tu comentario',
-    blocks: 'Este comentario es una objeción: detiene la admisión hasta que un responsable la conteste. Envíalo solo si es eso lo que quieres.',
+    blocks: 'Este comentario es una objeción: detiene la admisión hasta que se resuelva. Envíalo solo si es eso lo que quieres.',
     steps: [
       'Pulsa «Copiar» (o selecciona el texto y cópialo).',
       'Abre la conversación en GitHub con el botón de abajo.',
       'Baja hasta el final, pega en el cuadro de texto y pulsa «Comment».',
-    ],
-    prSteps: [
-      'Pulsa «Copiar» (o selecciona el texto y cópialo).',
-      'Abre la pull request en GitHub y entra en «Files changed» y «Review changes».',
-      'Pega, elige «Approve» y envía la revisión.',
     ],
     open: 'Abrir la conversación en GitHub',
     noScript: 'Sin JavaScript, escribe tu comentario directamente en GitHub. Para detener la admisión, empiézalo por «OBJECTION: unclear», «OBJECTION: already-solved», «OBJECTION: trivial-or-gameable» u «OBJECTION: ethics»; si no, escríbelo sin más.',

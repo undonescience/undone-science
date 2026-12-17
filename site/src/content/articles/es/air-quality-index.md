@@ -76,8 +76,7 @@ Pruébalo con los datos de tu estación. Si algún resultado no te cuadra,
 con los datos de entrada, lo que sale y lo que esperabas. Se necesita una cuenta
 gratuita de GitHub.
 
-Además, hasta el **23 de diciembre** está abierto el plazo de impugnación
-formal. Solo admite cuatro motivos (por ejemplo, que la solución engañe al
-verificador o que no se pueda reproducir) y tiene
-[sus reglas](https://github.com/undonescience/undone-science/blob/main/GOVERNANCE.md#challenges).
-Un fallo de cálculo corriente va mejor como incidencia normal.
+El plazo de impugnación formal, que tiene
+[sus reglas](https://github.com/undonescience/undone-science/blob/main/GOVERNANCE.md#challenges),
+llega hasta el **23 de diciembre de 2026**. Se puede avisar de un error en
+cualquier momento, antes o después.

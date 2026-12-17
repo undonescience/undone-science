@@ -129,7 +129,7 @@ def render(problem: dict, state: BoardState, repo: str, now: dt.datetime, lease_
         f"**[{problem['title']}]({link})**",
         "",
         f"Status: `{problem['status']}` · contract: `{problem['contract']['type']}` · difficulty: {problem.get('difficulty') or '?'}",
-        *(["", "**Admitted without independent review** (founder exception, GOVERNANCE.md)."]
+        *(["", "**Admitted without independent review** (GOVERNANCE.md, \"The maintainer's own problems\")."]
           if problem.get("admitted_without_review") else []),
         "",
         f"### Working now (leases lapse after {lease_hours:g} h of silence)",

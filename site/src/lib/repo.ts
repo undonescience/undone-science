@@ -13,6 +13,13 @@ const readYaml = <T>(path: string): T => parse(readFileSync(path, 'utf-8')) as T
 
 export type Status = 'proposed' | 'open' | 'verified' | 'resolved' | 'closed';
 
+export interface IndependentCheck {
+  by: string;
+  date: string | Date;
+  url: string;
+  what?: string;
+}
+
 export interface Problem {
   id: string;
   title: string;
@@ -35,19 +42,16 @@ export interface Problem {
   created: string | Date;
   tags: string[];
   parent?: string;
-  verification?: { solution: string; pull_request: number; date: string | Date; doi?: string };
+  verification?: { solution: string; pull_request: number; date: string | Date; doi?: string; independent_checks?: IndependentCheck[] };
   /** Directory in the repository, e.g. "proposals/<id>". */
   dir: string;
 }
 
 interface Params {
   project: { repository: string };
-  governance: { phase: number };
-  admission: { min_approvals: number; min_open_days: number; seed_exception_ids: string[] };
-  reviewer: { min_account_age_days: number; min_accepted_contributions: number; min_reputation: number };
+  admission: { min_open_days: number; seed_exception_ids: string[] };
   resolution: { challenge_window_days: number };
   collaboration: { lease_hours: number };
-  reputation: { points_per_difficulty: number; review_points: number; suggestion_points: number; proposer_share: number };
 }
 
 export const params = readYaml<Params>(join(ROOT, 'governance', 'parameters.yaml'));
@@ -82,6 +86,12 @@ export function allProblems(): Problem[] {
   );
 }
 
+/** A solution passed the verifier. */
+export const hasResult = (p: Problem) => p.status === 'verified' || p.status === 'resolved';
+
+/** A result that nobody other than its proposer and solvers has checked (GOVERNANCE.md, "Resolving a problem"). */
+export const isUnchecked = (p: Problem) => hasResult(p) && !p.verification?.independent_checks?.length;
+
 /** The "Admission: <id>" issues of the seed problems, a closed set (GOVERNANCE.md). */
 const SEED_ISSUES: Record<string, number> = {
   'spain-ica-reference-implementation': 1,
@@ -90,7 +100,11 @@ const SEED_ISSUES: Record<string, number> = {
   'hoerzer-2014-frozen-weights': 4,
 };
 
-export const isSeed = (p: Problem) => params.admission.seed_exception_ids.includes(p.id);
+const isSeed = (p: Problem) => params.admission.seed_exception_ids.includes(p.id);
+
+/** Problems with a private solution from before their contract was frozen (GOVERNANCE.md, "The maintainer's own problems"). */
+const PRIOR_SOLUTION = [...params.admission.seed_exception_ids, 'reproduce-beck-2020-fixed-effects-logit'];
+export const hasPriorSolution = (p: Problem) => PRIOR_SOLUTION.includes(p.id);
 
 /** Where people act on a problem: its board once admitted, else its admission discussion. */
 export function discussionUrl(p: Problem): string {

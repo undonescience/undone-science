@@ -36,9 +36,6 @@ const g = t.guide;
       <ul>{g.next.map((item) => <li>{item}</li>)}</ul>
       <p><a href={href(locale, 'suggestions/')}>{suggestionTexts(locale).list.link}</a></p>
 
-      <h2>{g.limitsTitle}</h2>
-      <p>{g.limits}</p>
-
       <h2>{g.careTitle}</h2>
       <p>{g.care} <a href={fileUrl('CODE_OF_CONDUCT.md')}>{g.conduct}</a></p>
     </div>

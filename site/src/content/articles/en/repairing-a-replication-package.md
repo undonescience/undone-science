@@ -63,7 +63,7 @@ If you think a change goes further than it should, or something is wrong,
 [open an issue](https://github.com/undonescience/undone-science/issues/new).
 You need a free GitHub account.
 
-Separately, the formal challenge window is open until **23 December**. It only
-accepts four grounds (for example, that the solution cheats the verifier or
-cannot be reproduced) and has
-[its own rules](https://github.com/undonescience/undone-science/blob/main/GOVERNANCE.md#challenges).
+The formal challenge window, which has
+[its own rules](https://github.com/undonescience/undone-science/blob/main/GOVERNANCE.md#challenges),
+runs until **23 December 2026**. Mistakes can be reported at any time, before or
+after.

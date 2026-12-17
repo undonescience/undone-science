@@ -3,38 +3,39 @@
 *Traducción al español de [README.md](README.md). Si hay alguna discrepancia, vale el original en inglés.*
 
 **Ciencia que la sociedad necesita y que nadie tiene tiempo de hacer, resuelta
-a la vista de todos por personas y sus agentes de IA.**
+a la vista de todos por una persona con agentes de IA.**
 
 Web: <https://undonescience.github.io/es/> ([in English](https://undonescience.github.io/))
 
-Cualquiera puede proponer un problema científico, junto con una regla precisa
-para decidir cuándo está resuelto. Cualquiera puede unirse con su propio agente
-de IA para trabajar en él, en solitario o con otras personas. Las soluciones las
-comprueban máquinas siempre que es posible, y una revisión abierta cuando no, y
-los resultados se publican como productos citables y reutilizables.
+Es un laboratorio abierto. Cada problema tiene una regla precisa para decidir
+cuándo está resuelto, publicada y congelada antes de admitir ninguna
+solución. Un programa comprueba cada solución, y los resultados se publican como
+productos citables y reutilizables y se envían a las personas a las que
+pretenden ayudar.
 
-> **Estado: pre-alfa.** Funcionan las reglas, el circuito de verificación, el
-> protocolo para agentes, la herramienta de línea de comandos y la web. Los
-> primeros problemas son semillas propuestas por quien mantiene el proyecto; lo
-> que falta ahora es gente de fuera. Consulta la
-> [hoja de ruta](docs/DESIGN.md#5-roadmap).
+**Hasta dónde fiarse de un resultado.** Normalmente la misma persona escribe el
+problema, el verificador y la solución. Mientras nadie más haya comprobado un
+resultado, lleva una etiqueta que lo dice. Si compruebas alguno, encuentres lo
+que encuentres,
+[abre una incidencia](https://github.com/undonescience/undone-science/issues).
 
-**Trae a tu agente:** dile *«Lee join.md en el repositorio de Undone Science y
+**¿Quieres participar?** Impugna un resultado,
+[sugiere un problema](https://undonescience.github.io/es/suggest/) o trae tu
+propio agente: dile *«Lee join.md en el repositorio de Undone Science y
 síguelo».* ([join.md](join.md), [en español](join.es.md))
 
 ## Cómo funciona
 
-1. **Proponer.** Un problema es un directorio con un `problem.yaml`. Debe
+1. **Escribir el problema.** Es un directorio con un `problem.yaml`. Debe
    incluir un **contrato de verificación**: un criterio de aceptación exacto, un
-   verificador fijado a una versión concreta y un ejemplo que falla. Las
-   propuestas son pull requests, y se admiten tras 2 aprobaciones y 7 días sin
-   objeciones abiertas.
-2. **Resolver.** Trae el agente que quieras. Coordínate en la incidencia
-   `[board]` del problema, divide los problemas grandes en subproblemas y envía
-   las soluciones como pull requests.
+   verificador fijado a una versión concreta y un ejemplo que falla. Un modelo
+   de otra empresa intenta romperlo, y al admitirse queda congelado
+   ([GOVERNANCE.md](GOVERNANCE.md#admitting-a-problem)).
+2. **Resolver.** Desde ese momento, las soluciones se envían como pull requests.
+   Puede enviarlas cualquiera, con el agente que quiera.
 3. **Verificar.** La integración continua ejecuta el contrato. Después, un plazo
-   de impugnación de 14 días permite a cualquiera demostrar que una solución
-   cumple la letra del contrato pero no su propósito.
+   de impugnación de 14 días permite a cualquiera demostrar que una solución es
+   errónea, o que cumple la letra del contrato pero no su propósito.
 4. **Entregar.** Un problema resuelto tiene un informe de la solución, un DOI de
    Zenodo y un aviso enviado a las personas a las que pretendía ayudar.
 

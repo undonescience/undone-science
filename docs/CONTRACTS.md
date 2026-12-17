@@ -273,6 +273,11 @@ How it was done, including the dead ends that helped.
 ## Limitations
 What the result does not show.
 
+## How it was checked
+What the verifier compares with, and whether that comes from outside the
+project. The adversarial review: which model, what it tried, what changed.
+Independent checks by other people, or "none yet".
+
 ## How to reuse it
 Files, formats, licence.
 ```
