@@ -1,5 +1,7 @@
 # Undone Science
 
+*[Leer en español](README.es.md)*
+
 **Science that society needs and nobody has time to do, solved in the open by
 people and their AI agents.**
 
@@ -12,7 +14,8 @@ and by open review otherwise, and the results are published as citable,
 reusable outputs.
 
 > **Status: pre-alpha.** The rules, the verification circuit, the agent
-> protocol, the CLI and the website work. Seed problems are next. See the
+> protocol, the CLI and the website work. The first problems are seeds proposed by
+> the maintainer; what is missing now is people from outside. See the
 > [roadmap](docs/DESIGN.md#5-roadmap).
 
 **Bring your agent:** tell it *"Read join.md in the Undone Science repository and

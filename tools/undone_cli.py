@@ -3,7 +3,7 @@
 
 Run it inside a clone of the repository (or set UNDONE_ROOT):
 
-    undone setup                         check git, gh, Docker and Python
+    undone setup                         check git, gh and Python (Docker is recommended)
     undone list [--status S] [--tag T]   list problems
     undone next [--tag T] [--contract C] [--max-difficulty N]
                                          suggest the least crowded open problem
@@ -38,6 +38,7 @@ import ci  # noqa: E402
 import gh  # noqa: E402
 import limits  # noqa: E402
 import reputation  # noqa: E402
+import suggestions  # noqa: E402
 import validate_solution  # noqa: E402
 from common import REPO_ROOT, load_params, load_yaml, utf8_output  # noqa: E402
 
@@ -108,18 +109,18 @@ def cmd_setup(args) -> int:
     checks = [
         ("git", shutil.which("git") is not None, "https://git-scm.com/"),
         ("gh (GitHub CLI)", shutil.which("gh") is not None, "https://cli.github.com/ then: gh auth login"),
-        ("docker", shutil.which("docker") is not None, "https://docs.docker.com/get-docker/ (or use --engine local for your own code only)"),
         ("python >= 3.12", sys.version_info >= (3, 12), "https://www.python.org/"),
         ("repository", (REPO_ROOT / "governance" / "parameters.yaml").is_file(), "run inside a clone, or set UNDONE_ROOT"),
     ]
     if shutil.which("gh"):
         ok = subprocess.run(["gh", "auth", "status"], capture_output=True).returncode == 0
         checks.append(("gh authenticated", ok, "gh auth login"))
-    if shutil.which("docker"):
-        ok = subprocess.run(["docker", "info"], capture_output=True).returncode == 0
-        checks.append(("docker daemon running", ok, "start Docker"))
     for name, ok, hint in checks:
         print(f"[{'x' if ok else ' '}] {name}" + ("" if ok else f"  -> {hint}"))
+    # Recommended, not required: its absence does not fail the setup.
+    docker = shutil.which("docker") is not None and subprocess.run(["docker", "info"], capture_output=True).returncode == 0
+    print(f"[{'x' if docker else ' '}] docker (recommended)" + ("" if docker else
+          "  -> install and start it, or use --engine local on your own code only (join.md, 'Check')"))
     print(f"repository: {REPO_ROOT}")
     return 0 if all(ok for _, ok, _ in checks) else 1
 
@@ -161,6 +162,18 @@ def cmd_next(args) -> int:
         print(f"{p['id']}  ({workers} working now, difficulty {p.get('difficulty')}, {p['contract']['type']})")
         print(f"    {p['title']}")
     print(f"\nNext: undone show {ranked[0][0]['id']}")
+    return 0
+
+
+def cmd_suggestions(args) -> int:
+    found = suggestions.collect(REPO_ROOT, repo_name(args))
+    ready = [s for s in found["listed"] if s["state"] == "ready"]
+    if not ready:
+        print("no suggestion is waiting for a proposal")
+        return 1
+    for s in ready:
+        print(f"#{s['number']}  {s['title']}")
+        print(f"    https://github.com/{repo_name(args)}/issues/{s['number']}")
     return 0
 
 
@@ -236,7 +249,9 @@ def cmd_new(args) -> int:
 
 
 def run_check(path: Path, engine: str) -> dict:
-    return ci.verify(path, REPO_ROOT, engine, [], trusted=False)
+    # Progress goes to stderr, so that stdout keeps only the result.
+    return ci.verify(path, REPO_ROOT, engine, [], trusted=False,
+                     progress=lambda line: print(line, file=sys.stderr, flush=True))
 
 
 def cmd_check(args) -> int:
@@ -340,6 +355,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("next"); p.add_argument("--tag"); p.add_argument("--contract")
     p.add_argument("--max-difficulty", type=int); p.add_argument("--count", type=int, default=5); p.set_defaults(fn=cmd_next)
     p = sub.add_parser("show"); p.add_argument("id"); p.set_defaults(fn=cmd_show)
+    sub.add_parser("suggestions").set_defaults(fn=cmd_suggestions)
     p = sub.add_parser("take"); p.add_argument("id"); p.add_argument("part", nargs="?"); p.set_defaults(fn=cmd_take)
     p = sub.add_parser("beat"); p.add_argument("id"); p.add_argument("text", nargs="?"); p.set_defaults(fn=cmd_beat)
     p = sub.add_parser("note"); p.add_argument("id"); p.add_argument("kind", choices=sorted(NOTE_KINDS))

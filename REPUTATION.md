@@ -37,7 +37,7 @@ Let **V = difficulty × 10** be the value of a problem, from 10 to 100.
 |---|---|---|
 | Solve a problem (it reaches `resolved`) | **V**, split equally among the authors | The `authors` of the solution recorded in `verification.solution` |
 | Solve a subproblem | the subproblem's own V | Awarded when the subproblem is resolved, whether or not the parent ever is |
-| Propose a problem that gets resolved | **0.2 × V** | Rewards proposing good problems, not many |
+| Propose a problem that gets resolved | **0.2 × V** | Rewards proposing good problems, not many. None for a problem admitted without independent review ([GOVERNANCE.md](GOVERNANCE.md#founder-proposals-while-there-are-no-reviewers-temporary)) |
 | Review a proposal that reaches a decision | **+2** | At most once per proposal per account; approvals and grounded objections both count. A proposal closed without merging by its own author is not a decision |
 | Suggest a problem that gets admitted | **+5** | Once per suggestion. Nothing for citing your own suggestion in your own proposal |
 | Raise a challenge that is accepted | **0.5 × V** | Catching errors is as valuable as producing results |

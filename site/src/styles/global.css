@@ -92,19 +92,33 @@ main:focus { outline: none; }
 .skip:focus { top: 0.5rem; }
 
 /* Header and footer */
-.site-header { border-bottom: 1px solid var(--line); }
-.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding-block: 0.6rem; }
+.site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+/* The header stays in view, except on very short screens where it would cover
+   too much of the page. */
+@media (min-height: 32rem) {
+  .site-header { position: sticky; top: 0; z-index: 5; }
+  html { scroll-padding-top: 5rem; }
+}
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding-block: 0.4rem; }
 .brand {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
 }
-.brand img { display: block; height: 48px; width: auto; }
+.brand img { display: block; height: 40px; width: auto; max-width: 100%; }
 nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
 nav a:hover { border-bottom-color: var(--line); }
 nav a[aria-current='page'] { border-bottom-color: var(--accent); font-weight: 600; }
 nav a.lang { color: var(--accent); font-weight: 600; }
+/* Phones: a smaller logo and a single row of links, so that the fixed header
+   takes little of the screen. */
+@media (max-width: 30rem) {
+  .brand img { height: 32px; }
+  .bar nav { width: 100%; }
+  .bar nav .repo { display: none; } /* also linked in the footer */
+  .bar nav ul { justify-content: space-between; gap: 0 0.25rem; font-size: 0.8125rem; }
+}
 
 .site-footer { border-top: 1px solid var(--line); margin-top: 4rem; padding-block: 2rem; color: var(--muted); font-size: 0.95rem; }
 .site-footer p { margin-bottom: 0.4rem; }
@@ -200,7 +214,7 @@ nav a.lang { color: var(--accent); font-weight: 600; }
 .lifecycle li.verified { --tone: var(--verified); }
 .lifecycle li.resolved { --tone: var(--resolved); }
 
-.principles { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); list-style: none; padding: 0; margin-top: 1.25rem; }
+.principles { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); list-style: none; padding: 0; margin-top: 1.25rem; }
 .principles li { border-top: 1px solid var(--line); padding-top: 1rem; }
 .principles p { color: var(--muted); margin: 0; }
 
@@ -297,6 +311,11 @@ nav a.lang { color: var(--accent); font-weight: 600; }
 .check input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0.25rem 0 0; accent-color: var(--accent); }
 .answers button { align-self: flex-start; margin: 1.25rem 0 0.75rem; font: 600 1rem var(--sans); cursor: pointer; }
 .result li { margin-bottom: 0.35rem; }
+
+.example { border-bottom: 1px solid var(--line); }
+.example summary { min-height: 44px; padding-block: 0.6rem; font-weight: 600; cursor: pointer; }
+.example dt { font-weight: 600; }
+.example dd { margin: 0 0 0.75rem; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }

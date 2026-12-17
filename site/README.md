@@ -27,16 +27,38 @@ shown. To see it locally, write the file by hand, for example
 GitHub turns off scheduled workflows in a public repository after 60 days with
 no activity.
 
+## Suggestions
+
+`/suggestions/` lists suggested problems from `suggestions.json`, which the
+`site` workflow writes with `tools/suggestions.py`. Only suggestions that a
+maintainer has labelled are listed (CONTRIBUTING.md, "Suggestions"). Without the
+file, as in a local build, the page links to GitHub. To see it locally, write
+the file by hand, for example
+`{"listed": [{"number": 1, "title": "Example", "state": "ready"}], "waiting": 2}`.
+
 ## Where the text lives
 
 - Interface and page text: `src/i18n/en.ts` and `src/i18n/es.ts`. The type
   check fails if Spanish is missing an entry.
-- Spanish titles and summaries of problems: `src/i18n/problems.es.json`. These
-  are unofficial; the canonical statement is the English one in `problem.yaml`.
-  A problem without an entry is shown in English.
+- Spanish text of problems: `src/i18n/problems.es.json` (and tag names in
+  `tags.es.json`). These translations are unofficial; the canonical text is the
+  English one in `problem.yaml`. A missing field is shown in English. Nothing
+  detects a stale translation: when a `problem.yaml` changes, update it by hand.
+- Plain-words summaries (what is asked, when it is solved), shown on the problem
+  and review pages: `src/i18n/plain.json`.
+- The problem the maintainer leaves for others, and until when:
+  `src/i18n/challenge.ts`. The notice disappears by itself.
 
 When a rule changes in the documents, update the pages that describe it in both
 languages. Numbers taken from `parameters.yaml` update by themselves.
+
+## Articles
+
+`src/content/articles/en/<slug>.md` and `es/<slug>.md`, with the same file
+name; the build fails if one language is missing. Front matter: `title`,
+`description`, `date` and optionally `draft`. A draft is shown only by
+`npm run dev`. Until something is published there is no Articles page and no
+link to it. Links inside an article are root paths (`/es/suggest/`).
 
 ## Safety and privacy
 
@@ -48,8 +70,8 @@ with it. Keep it that way.
 
 ## Logo
 
-`public/logo.webp` and `public/logo-dark.webp` are the header logo for the
-light and dark themes; `public/favicon.png` and `public/apple-touch-icon.png`
+`public/logo-line.webp` and `public/logo-line-dark.webp` are the one-line header
+logo for the light and dark themes; `public/favicon.png` and `public/apple-touch-icon.png`
 are the symbol alone. The colours are navy `#021a31` and coral `#fb4934`.
 
 ## Publishing
