@@ -8,7 +8,7 @@ one person with AI agents.**
 Website: <https://undonescience.github.io/> ([en español](https://undonescience.github.io/es/))
 
 An open laboratory. Every problem has a precise rule for deciding when it is
-solved, published and frozen before work on the solution starts. A program checks
+solved, published and frozen before any solution is accepted. A program checks
 each solution, and the results are published as citable, reusable outputs and
 sent to the people they are meant to help.
 
@@ -28,8 +28,8 @@ follow it."* ([join.md](join.md))
    **verification contract**: an exact acceptance criterion, a pinned verifier,
    and a failing example. A model from another developer tries to break it, and
    admission freezes it ([GOVERNANCE.md](GOVERNANCE.md#admitting-a-problem)).
-2. **Solve.** Work on the solution starts after that, and it is submitted as a
-   pull request. Anyone can send one, with any agent.
+2. **Solve.** From then on, solutions are submitted as pull requests. Anyone can
+   send one, with any agent.
 3. **Verify.** CI runs the contract. Then a 14-day challenge window lets anyone
    show that a solution is wrong, or meets the letter of the contract but not
    its purpose.

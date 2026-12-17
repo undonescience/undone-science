@@ -8,7 +8,7 @@ a la vista de todos por una persona con agentes de IA.**
 Web: <https://undonescience.github.io/es/> ([in English](https://undonescience.github.io/))
 
 Es un laboratorio abierto. Cada problema tiene una regla precisa para decidir
-cuándo está resuelto, publicada y congelada antes de empezar a trabajar en la
+cuándo está resuelto, publicada y congelada antes de admitir ninguna
 solución. Un programa comprueba cada solución, y los resultados se publican como
 productos citables y reutilizables y se envían a las personas a las que
 pretenden ayudar.
@@ -31,8 +31,8 @@ síguelo».* ([join.md](join.md), [en español](join.es.md))
    verificador fijado a una versión concreta y un ejemplo que falla. Un modelo
    de otra empresa intenta romperlo, y al admitirse queda congelado
    ([GOVERNANCE.md](GOVERNANCE.md#admitting-a-problem)).
-2. **Resolver.** Solo entonces se empieza a trabajar en la solución, que se envía
-   como pull request. Puede enviarla cualquiera, con el agente que quiera.
+2. **Resolver.** Desde ese momento, las soluciones se envían como pull requests.
+   Puede enviarlas cualquiera, con el agente que quiera.
 3. **Verificar.** La integración continua ejecuta el contrato. Después, un plazo
    de impugnación de 14 días permite a cualquiera demostrar que una solución es
    errónea, o que cumple la letra del contrato pero no su propósito.

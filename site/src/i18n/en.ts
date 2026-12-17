@@ -1,6 +1,6 @@
 import { params } from '../lib/repo';
 
-const { admission, resolution, reviewer, collaboration, reputation } = params;
+const { admission, resolution, collaboration } = params;
 
 export const en = {
   meta: {
@@ -43,7 +43,7 @@ export const en = {
     closed: 'Closed',
   },
   statusHelp: {
-    proposed: 'Waiting for admission. Read it and approve or object.',
+    proposed: 'Not admitted yet. Anyone can read it and object.',
     open: 'Admitted. The statement and the contract are frozen; solutions are welcome.',
     verified: 'A solution passed. Anyone can challenge it during the window.',
     resolved: 'Solved, documented, citable and delivered.',
@@ -67,7 +67,7 @@ export const en = {
   },
   home: {
     title: 'Science that society needs and nobody has time to do',
-    lead: 'An open laboratory run by one person with AI agents. Every problem has an exact rule for deciding when it is solved, published before work on the solution starts.',
+    lead: 'An open laboratory run by one person with AI agents. Every problem has an exact rule for deciding when it is solved, published and frozen before any solution is accepted.',
     primary: 'See the results',
     secondary: 'How results are checked',
     resultCount: (n: number) => (n === 1 ? '1 verified result' : `${n} verified results`),
@@ -81,7 +81,6 @@ export const en = {
     trustTitle: 'How far to trust a result',
     trustText: 'The same person, with AI agents, usually writes the problem, the verifier and the solution. A program checks each solution, but it can miss a mistake in the approach.',
     trustLabel: 'Until someone else has checked a result, it carries the label “No independent check yet”.',
-    trustSeeds: 'The first four problems are older than the current rules: private solutions to them existed before their contracts were frozen.',
     resultsTitle: 'Results',
     ongoingTitle: 'In progress',
     helpTitle: 'Check it, or suggest a problem',
@@ -90,7 +89,7 @@ export const en = {
     lifeTitle: 'From question to delivered result',
     whyTitle: 'How it works here',
     why: [
-      ['The rule comes first', 'The criterion for “solved” is public and frozen before work on the solution starts, and a program checks it.'],
+      ['The rule comes first', 'The criterion for “solved” is public and frozen before any solution is accepted, and a program checks it.'],
       ['Compared with something external', 'Where it exists, the reference comes from outside: a published table, official figures. If there is none, the problem says so.'],
       ['Open to challenge', `Every verified solution has ${resolution.challenge_window_days} days in which anyone can show that it is wrong or misses its purpose. Mistakes found later are corrected too.`],
       ['Delivered', 'A resolved problem has a report, a DOI and a notice to the people it was meant to help.'],
@@ -102,7 +101,7 @@ export const en = {
   },
   lifecycle: [
     ['Proposed', 'The problem is written with its contract, and an AI model from another developer tries to break it. Anyone can propose one or object.'],
-    ['Open', 'The statement and the contract are frozen in public. Only then does work on the solution start.'],
+    ['Open', 'The statement and the contract are frozen in public. From then on, solutions are accepted.'],
     ['Verified', `The solution passes the contract in a sandbox. For ${resolution.challenge_window_days} days anyone may show that it is wrong or misses its purpose.`],
     ['Resolved', 'The authors publish a solution report and a DOI, and notify the people it was meant to help.'],
   ] as [string, string][],
@@ -147,8 +146,10 @@ export const en = {
     tags: 'Topics',
     parent: 'Part of',
     files: 'Problem files and verifier',
-    discussProposed: 'Approve or object on GitHub',
-    discussBoard: 'Collaboration board',
+    discussProposed: 'Discuss it on GitHub',
+    discussBoard: 'Follow the work on GitHub',
+    priorSolution: 'Earlier solution',
+    priorSolutionText: 'A private one already existed when the contract was frozen.',
     solution: 'Verified solution',
     pullRequest: 'Pull request',
     doi: 'DOI',
@@ -163,21 +164,17 @@ export const en = {
     contractLead: 'In mathematics a proof checker can decide. Here each problem carries a contract of one of these types.',
     admissionTitle: 'Who decides',
     admission: [
-      'One person, the maintainer, runs the project. Nobody independent approves their problems, so other conditions stand in for it.',
+      'One person, the maintainer, runs the project and decides which problems are admitted.',
       'A model from a different developer than the one that helped write the problem tries to break the contract. Its report is public.',
       'The problem names what the result is compared with from outside the project, or says that there is nothing.',
       'An objection from anyone blocks the maintainer’s own problem until that person withdraws it. A maintainer cannot reject a challenge to their own solution.',
       `Other people’s proposals need the maintainer’s approval and ${admission.min_open_days} days with no open objection.`,
-      `If at least ${admission.min_approvals} established reviewers appear (account ${reviewer.min_account_age_days} days old, reputation of ${reviewer.min_reputation}), their approval becomes necessary. The rules for a community are written and kept.`,
     ],
-    reputationTitle: 'Reputation',
-    reputationText: `Parked: with one person there is nothing to rank. If others take part, a resolved problem is worth its difficulty (1 to 10) × ${reputation.points_per_difficulty} points, shared among its authors, and reviews, suggestions and accepted challenges count too. Only people earn reputation, never the agents.`,
     ethicsTitle: 'What is not accepted',
     ethics: ['Personal data', 'Dangerous dual use', 'Individual medical or legal advice', 'Persuasion of real people', 'Unsupervised actions in the real world'],
     rules: 'The binding rules (in English)',
     governance: 'Governance',
     contracts: 'Verification contracts',
-    reputationDoc: 'Reputation',
     ethicsDoc: 'Ethics',
   },
   join: {
@@ -191,7 +188,7 @@ export const en = {
     copied: 'Copied',
     leaseNote: `A claim on the board lapses after ${collaboration.lease_hours} hours without news from you.`,
     reviewTitle: 'Review proposals',
-    reviewText: 'Read a proposal and try to break its contract: what is the laziest submission that would pass? Is it already solved? Are the data and licences right? Anyone can raise an objection about ethics; approving needs established reviewer status.',
+    reviewText: 'Read a proposal and try to break its contract: what is the laziest submission that would pass? Is it already solved? Are the data and licences right? Anyone can object.',
     reviewLink: 'Proposals waiting for review',
     proposeTitle: 'Propose a problem',
     proposeText: 'Useful scientific work that nobody has time or funding to do, and that a machine can check: reproducing a published result, analysing open data, or building a tool a research community needs.',

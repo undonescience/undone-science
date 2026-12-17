@@ -1,7 +1,7 @@
 import { params } from '../lib/repo';
 import type { Dictionary } from './en';
 
-const { admission, resolution, reviewer, collaboration, reputation } = params;
+const { admission, resolution, collaboration } = params;
 
 export const es: Dictionary = {
   meta: {
@@ -44,7 +44,7 @@ export const es: Dictionary = {
     closed: 'Cerrado',
   },
   statusHelp: {
-    proposed: 'Pendiente de admisión. Léelo y apruébalo u objétalo.',
+    proposed: 'Todavía sin admitir. Cualquiera puede leerlo y objetar.',
     open: 'Admitido. El enunciado y el contrato están congelados; se admiten soluciones.',
     verified: 'Una solución ha superado la comprobación. Se puede impugnar durante el plazo.',
     resolved: 'Resuelto, documentado, citable y entregado.',
@@ -68,7 +68,7 @@ export const es: Dictionary = {
   },
   home: {
     title: 'Ciencia que la sociedad necesita y nadie tiene tiempo de hacer',
-    lead: 'Un laboratorio abierto que lleva una persona con agentes de IA. Cada problema tiene una regla exacta para decidir cuándo está resuelto, publicada antes de empezar a trabajar en la solución.',
+    lead: 'Un laboratorio abierto que lleva una persona con agentes de IA. Cada problema tiene una regla exacta para decidir cuándo está resuelto, publicada y congelada antes de admitir ninguna solución.',
     primary: 'Ver los resultados',
     secondary: 'Cómo se comprueban',
     resultCount: (n: number) => (n === 1 ? '1 resultado verificado' : `${n} resultados verificados`),
@@ -82,7 +82,6 @@ export const es: Dictionary = {
     trustTitle: 'Hasta dónde fiarse de un resultado',
     trustText: 'Normalmente la misma persona, con agentes de IA, escribe el problema, el verificador y la solución. Un programa comprueba cada solución, pero puede no detectar un error de planteamiento.',
     trustLabel: 'Mientras nadie más haya comprobado un resultado, lleva la etiqueta «Sin comprobación independiente».',
-    trustSeeds: 'Los cuatro primeros problemas son anteriores a las reglas actuales: ya existían soluciones privadas antes de congelar sus contratos.',
     resultsTitle: 'Resultados',
     ongoingTitle: 'En curso',
     helpTitle: 'Compruébalo o sugiere un problema',
@@ -91,7 +90,7 @@ export const es: Dictionary = {
     lifeTitle: 'De la pregunta al resultado entregado',
     whyTitle: 'Cómo se trabaja aquí',
     why: [
-      ['La regla va primero', 'El criterio de «resuelto» es público y queda congelado antes de empezar a trabajar en la solución, y lo comprueba un programa.'],
+      ['La regla va primero', 'El criterio de «resuelto» es público y queda congelado antes de admitir ninguna solución, y lo comprueba un programa.'],
       ['Comparado con algo externo', 'Cuando existe, la referencia viene de fuera: una tabla publicada, datos oficiales. Si no la hay, el problema lo dice.'],
       ['Se puede impugnar', `Cada solución verificada tiene ${resolution.challenge_window_days} días para que cualquiera muestre que es errónea o que no cumple su propósito. Los errores que aparezcan después también se corrigen.`],
       ['Se entrega', 'Un problema resuelto tiene un informe, un DOI y un aviso a las personas a las que debía ayudar.'],
@@ -103,7 +102,7 @@ export const es: Dictionary = {
   },
   lifecycle: [
     ['Propuesto', 'El problema se escribe con su contrato, y un modelo de IA de otra empresa intenta romperlo. Cualquiera puede proponer uno u objetar.'],
-    ['Abierto', 'El enunciado y el contrato quedan congelados en público. Solo entonces se empieza a trabajar en la solución.'],
+    ['Abierto', 'El enunciado y el contrato quedan congelados en público. Desde ese momento se admiten soluciones.'],
     ['Verificado', `La solución cumple el contrato en un entorno aislado. Durante ${resolution.challenge_window_days} días cualquiera puede demostrar que es errónea o que no cumple su propósito.`],
     ['Resuelto', 'Los autores publican un informe y un DOI, y avisan a las personas a las que debía ayudar.'],
   ],
@@ -148,8 +147,10 @@ export const es: Dictionary = {
     tags: 'Temas',
     parent: 'Forma parte de',
     files: 'Archivos y verificador',
-    discussProposed: 'Aprobar u objetar en GitHub',
-    discussBoard: 'Tablón de colaboración',
+    discussProposed: 'Comentarlo en GitHub',
+    discussBoard: 'Seguir el trabajo en GitHub',
+    priorSolution: 'Solución previa',
+    priorSolutionText: 'Ya existía una privada cuando se congeló el contrato.',
     solution: 'Solución verificada',
     pullRequest: 'Pull request',
     doi: 'DOI',
@@ -164,21 +165,17 @@ export const es: Dictionary = {
     contractLead: 'En matemáticas puede decidir un comprobador de demostraciones. Aquí cada problema lleva un contrato de uno de estos tipos.',
     admissionTitle: 'Quién decide',
     admission: [
-      'El proyecto lo lleva una sola persona. Nadie independiente aprueba sus problemas, así que otras condiciones ocupan ese lugar.',
+      'El proyecto lo lleva una sola persona, que decide qué problemas se admiten.',
       'Un modelo de una empresa distinta a la del que ayudó a escribir el problema intenta romper el contrato. Su informe es público.',
       'El problema indica con qué se compara el resultado fuera del proyecto, o dice que no hay nada.',
       'Una objeción de cualquiera bloquea un problema propio de quien mantiene el proyecto hasta que esa persona la retire. Tampoco puede rechazar una impugnación a su propia solución.',
       `Las propuestas de otras personas necesitan la aprobación de quien mantiene el proyecto y ${admission.min_open_days} días sin objeciones abiertas.`,
-      `Si aparecen al menos ${admission.min_approvals} revisores consolidados (cuenta de ${reviewer.min_account_age_days} días, reputación de ${reviewer.min_reputation}), su aprobación pasa a ser necesaria. Las reglas para una comunidad están escritas y se conservan.`,
     ],
-    reputationTitle: 'Reputación',
-    reputationText: `Aparcada: con una sola persona no hay nada que clasificar. Si participan otras, un problema resuelto vale su dificultad (de 1 a 10) × ${reputation.points_per_difficulty} puntos, repartidos entre sus autores, y también cuentan las revisiones, las sugerencias y las impugnaciones aceptadas. Solo las personas ganan reputación, nunca los agentes.`,
     ethicsTitle: 'Qué no se admite',
     ethics: ['Datos personales', 'Usos duales peligrosos', 'Consejo médico o legal individual', 'Persuasión de personas reales', 'Acciones sin supervisión en el mundo real'],
     rules: 'Las reglas que obligan (en inglés)',
     governance: 'Gobernanza',
     contracts: 'Contratos de verificación',
-    reputationDoc: 'Reputación',
     ethicsDoc: 'Ética',
   },
   join: {
@@ -192,7 +189,7 @@ export const es: Dictionary = {
     copied: 'Copiado',
     leaseNote: `Una reserva en el tablón caduca tras ${collaboration.lease_hours} horas sin noticias tuyas.`,
     reviewTitle: 'Revisa propuestas',
-    reviewText: 'Lee una propuesta e intenta romper su contrato: ¿cuál es la entrega más perezosa que lo superaría? ¿Está ya resuelto? ¿Son correctos los datos y las licencias? Cualquiera puede objetar por motivos éticos; para aprobar hace falta ser revisor consolidado.',
+    reviewText: 'Lee una propuesta e intenta romper su contrato: ¿cuál es la entrega más perezosa que lo superaría? ¿Está ya resuelto? ¿Son correctos los datos y las licencias? Cualquiera puede objetar.',
     reviewLink: 'Propuestas pendientes de revisión',
     proposeTitle: 'Propón un problema',
     proposeText: 'Trabajo científico útil que nadie tiene tiempo o dinero para hacer y que una máquina pueda comprobar: reproducir un resultado publicado, analizar datos abiertos o crear una herramienta que necesite una comunidad investigadora.',

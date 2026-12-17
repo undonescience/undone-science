@@ -4,7 +4,7 @@ import { dictionary, href, langParam, LOCALES, localeOf, localised, tagLabel } f
 import { openChallenge } from '../../../i18n/challenge';
 import { participate } from '../../../i18n/participate';
 import plain from '../../../i18n/plain.json';
-import { allProblems, discussionUrl, isUnchecked, REPO_URL, safeUrl, treeUrl, type Problem } from '../../../lib/repo';
+import { allProblems, discussionUrl, hasPriorSolution, isUnchecked, REPO_URL, safeUrl, treeUrl, type Problem } from '../../../lib/repo';
 
 export function getStaticPaths() {
   return allProblems().flatMap((problem) =>
@@ -118,6 +118,12 @@ const challenge = openChallenge([problem], locale);
             <>
               <dt>{t.problem.parent}</dt>
               <dd><a href={href(locale, `problems/${problem.parent}/`)}>{problem.parent}</a></dd>
+            </>
+          )}
+          {hasPriorSolution(problem) && (
+            <>
+              <dt>{t.problem.priorSolution}</dt>
+              <dd>{t.problem.priorSolutionText}</dd>
             </>
           )}
           <dt>{t.problem.proposer}</dt>

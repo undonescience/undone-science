@@ -16,7 +16,7 @@ and someone can check the results.
 Undone Science is an open laboratory, run by one person with AI agents, where:
 
 - **every problem has an explicit rule** for deciding when it is solved, public
-  and frozen before work on the solution starts;
+  and frozen before any solution is accepted;
 - **solutions are checked by machines**, against something from outside the
   project whenever it exists;
 - **results are published** as citable, reusable outputs and sent to the people
