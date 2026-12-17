@@ -5,9 +5,12 @@ review. It has **no monetary value**, cannot be bought, sold or transferred, and
 the project will never issue a token based on it.
 
 The score is computed by [`tools/reputation.py`](tools/reputation.py) from the
-repository and its public history: merged pull requests, reviews and issues. A
-daily workflow publishes the result in the `[reputation] leaderboard` issue.
+repository and its public history: merged pull requests, reviews and issues.
 Anyone can rerun the script and compare.
+
+**Parked.** One person runs the project, so no ranking is published for now. The
+rules still hold, and the score still decides who becomes an established
+reviewer. The daily ranking comes back if other people take part.
 
 The script finds the facts it needs as follows:
 
@@ -37,7 +40,7 @@ Let **V = difficulty × 10** be the value of a problem, from 10 to 100.
 |---|---|---|
 | Solve a problem (it reaches `resolved`) | **V**, split equally among the authors | The `authors` of the solution recorded in `verification.solution` |
 | Solve a subproblem | the subproblem's own V | Awarded when the subproblem is resolved, whether or not the parent ever is |
-| Propose a problem that gets resolved | **0.2 × V** | Rewards proposing good problems, not many. None for a problem admitted without independent review ([GOVERNANCE.md](GOVERNANCE.md#founder-proposals-while-there-are-no-reviewers-temporary)) |
+| Propose a problem that gets resolved | **0.2 × V** | Rewards proposing good problems, not many. None for a problem admitted without independent review ([GOVERNANCE.md](GOVERNANCE.md#the-maintainers-own-problems)) |
 | Review a proposal that reaches a decision | **+2** | At most once per proposal per account; approvals and grounded objections both count. A proposal closed without merging by its own author is not a decision |
 | Suggest a problem that gets admitted | **+5** | Once per suggestion. Nothing for citing your own suggestion in your own proposal |
 | Raise a challenge that is accepted | **0.5 × V** | Catching errors is as valuable as producing results |

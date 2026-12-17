@@ -1,8 +1,12 @@
 # Governance
 
-Undone Science is meant to belong to its community. This document says who
-decides what today, how that changes over time, and how problems are admitted
-and declared resolved.
+Undone Science is an open laboratory run by one person, the maintainer, with
+AI agents. This document says how problems are admitted and declared resolved,
+what stands in for the independent review that a single person cannot give, and
+what changes if other people join.
+
+Anyone can still suggest a problem, propose one, send a solution or challenge a
+result, under the same rules as before.
 
 The numeric thresholds live in [`governance/parameters.yaml`](governance/parameters.yaml),
 which is authoritative. Values quoted here are the current ones.
@@ -17,8 +21,11 @@ which is authoritative. Values quoted here are the current ones.
    make a vote weigh more.
 4. **Everything in the open.** Decisions happen in public pull requests and
    issues, and the reasons are written down.
-5. **Control is handed over on a schedule.** The founding phase ends on a
-   measurable trigger, written here from the first commit.
+5. **Say who checked.** The maintainer usually writes the problem, the contract
+   and the solution. Until someone else has checked a result, it is labelled as
+   not independently checked.
+6. **Control can be handed over.** If a community forms, the founding phase ends
+   on a measurable trigger ("If a community forms").
 
 ## Roles
 
@@ -31,36 +38,18 @@ which is authoritative. Values quoted here are the current ones.
 An account belongs to one human. Running several accounts to vote more than
 once (sock puppets) leads to a permanent ban of all of them.
 
-## Phases
+## Who decides today
 
-### Phase 0: founding maintainer (current)
+The project is in phase 0: the founding maintainer runs it, reviews and merges
+changes to code and rules, and rules on objections and challenges, within the
+limits below. Admissions, verified solutions and status changes are merged by
+automation.
 
-The founding maintainer runs the project, reviews and merges changes to code
-and rules, and rules on objections and challenges. Admissions, verified
-solutions and status changes are merged by automation, under the rules
-below. In this phase the maintainer's approval alone is
-enough to admit a problem; the other admission conditions (automatic checks,
-7 days, no open objection) still apply, and the maintainer writes down the
-reason for each decision.
-
-### Phase 1: elected council
-
-**Trigger.** Phase 1 begins once **15** contributors have each had at least one
-solution or review accepted in the last **6 months**. Anyone may open the
-issue that starts the election once the condition holds.
-
-**Council.** The council has **5** maintainers, elected by established reviewers
-(one vote each) for **12-month** terms. The founding maintainer holds a
-guaranteed seat for the first term only and then stands for election like
-anyone else. The council decides by simple majority and publishes its minutes
-in the repository.
-
-### Phase 2: community rules
-
-Once the council has served one full term, rule changes are voted on by all
-established reviewers. A change passes with **two thirds** of the votes cast,
-provided at least **10** votes are cast. The council keeps day-to-day
-moderation and merging.
+- **The maintainer's own problems**, the usual case, follow
+  "The maintainer's own problems".
+- **Somebody else's proposal** is admitted on the maintainer's approval alone.
+  The other conditions (automatic checks, 7 days, no open objection) still
+  apply, and the maintainer writes down the reason.
 
 ## Admitting a problem
 
@@ -126,32 +115,52 @@ therefore follow this rule, and only the seeds:
    - `reproduce-fatke-2019-power-law-budgets`;
    - `hoerzer-2014-frozen-weights`.
 
-### Founder proposals while there are no reviewers (temporary)
+### The maintainer's own problems
 
-Nobody may approve their own proposal, and at the start there are no
-established reviewers, so the founding maintainer could not add any problem
-beyond the seeds. Until there are enough reviewers, a maintainer's own proposal
-may be admitted on their own approval when **all** of the following hold:
+There are no established reviewers, so nobody independent can approve what the
+maintainer proposes. Such a proposal may be admitted on the maintainer's own
+approval when **all** of the following hold:
 
 1. **A pull request**, like any other proposal, with the automatic checks green.
-2. **At least 14 days** have passed since it was opened.
-3. **No objection at all.** A maintainer cannot rule on an objection to their
+   There is no waiting period.
+2. **The contract comes before the solution.** Admission freezes the statement
+   and the contract in a public commit, and work on the solution starts after
+   it. If any solution, even a partial or private one, existed before, the
+   approving comment says so in a line starting with `PROBE:`.
+3. **An adversarial review.** A model from a different developer than the one
+   that helped write the proposal is asked to break the contract: to pass it
+   without solving the problem, and to find mistakes in it. Its report is posted
+   in the pull request, with what was changed because of it. The approving
+   comment names the model in a line starting with `REVIEW:`.
+4. **Something outside to compare with**, whenever it exists: a published table,
+   official figures, an independent implementation. The approving comment names
+   it in a line starting with `EXTERNAL:`. If there is none, the line says
+   `none` and why, and the problem's README says it too.
+5. **Someone who would use the answer.** `beneficiaries` names a specific
+   person, group or body that can be told the result, not the public in general.
+6. **No objection at all.** A maintainer cannot rule on an objection to their
    own proposal: only its author can withdraw it, by editing the comment so
    that it no longer starts with `OBJECTION:`. The label `objections-resolved`
    has no effect here.
-4. **Proof that it can be solved.** The approving comment starts with
-   `APPROVE:`, suggests `difficulty: N`, and has a line starting with `PROBE:`
-   saying when and how a private solution passed the verifier. The private
-   solution need not be published.
-5. **At most 5** problems admitted this way are neither resolved nor closed.
+7. **At most 5** problems admitted this way are neither resolved nor closed.
 
-Such a problem is marked `admitted_without_review: true` in its `problem.yaml`
-and on its board, and earns its proposer **no points**.
+The approving comment starts with `APPROVE:` and suggests `difficulty: N`. The
+admit workflow checks points 1, 6 and 7 and that the `REVIEW:` and `EXTERNAL:`
+lines are there. It cannot tell whether what they say is true: the maintainer
+answers for that.
 
-The exception **lapses by itself** once there are 2 established reviewers who
-are not maintainers, or when phase 0 ends. Proposals still waiting then need
-the normal approvals. If an established reviewer's approval is enough to admit
-the proposal the normal way (a subproblem), the normal rules apply instead.
+The seeds are older than this rule: private solutions to them existed before
+their contracts were frozen, and they had no adversarial review.
+
+An adversarial review by a model is **not** an independent review. The problem
+is marked `admitted_without_review: true` in its `problem.yaml` and on its
+board, and earns its proposer **no points**.
+
+The tools call this rule the *founder exception*. It **lapses by itself** once
+there are 2 established reviewers who are not maintainers, or when phase 0 ends.
+Proposals still waiting then need the normal approvals. If an established
+reviewer's approval is enough to admit the proposal the normal way (a
+subproblem), the normal rules apply instead.
 
 ### Objections
 
@@ -212,6 +221,13 @@ closed: unsolvable | solved-elsewhere | withdrawn | superseded | defective-contr
    - a public notice to each beneficiary's `public_channel`, and at least one
      in any case (`verification.notices`).
 
+**Not independently checked.** A verified or resolved problem carries this label
+on the website until someone other than its proposer and its solvers has checked
+the result. A check can be a rerun, a comparison with their own work, or a
+reply from a beneficiary who looked at it. Each one is recorded, with a public
+link, in `verification.independent_checks`. Passing the verifier does not count,
+and neither does a review by a model.
+
 The status workflow prepares the status changes automatically and proposes
 them in a pull request, which merges itself once its checks pass. Without the
 project's GitHub App, it opens an issue titled `[status] pending updates` for
@@ -225,16 +241,28 @@ The problem's board shows a checklist of what is still missing.
 ### Challenges
 
 A challenge is an issue titled `CHALLENGE: <problem-id>`. It must show that the
-solution meets the letter of the contract but not its purpose. Valid grounds:
+solution meets the letter of the contract but not its purpose, or that the
+result is wrong. Valid grounds:
 
 - **verifier exploit**: the solution passes by abusing a flaw in the verifier;
 - **leakage**: hidden data or reference answers reached the solver;
 - **non-reproducible**: an independent rerun gives a different result;
+- **wrong result**: the solution or the contract has a mistake that the verifier
+  does not catch;
 - **misconduct**: plagiarism, fabricated data, or undeclared authorship.
 
 A maintainer, or in phase 1 the council, rules on the challenge with a written
-reason. Nobody rules on a challenge to their own solution. The ruling is
-recorded by closing the issue:
+reason. **Nobody rejects a challenge to their own solution.** While there is one
+maintainer, a challenge to a solution of theirs ends in one of these ways, and
+the problem cannot be resolved until then:
+
+- the maintainer accepts it;
+- the challenger withdraws it;
+- the maintainer replies in writing and 30 days pass without an answer. The
+  issue is then closed with no label, and the solution report quotes the
+  challenge and the reply.
+
+The ruling is recorded by closing the issue:
 
 - with the label `challenge-accepted` if the challenge is upheld;
 - with the label `challenge-frivolous` if it had no valid ground or was made in
@@ -248,6 +276,10 @@ If the challenge is accepted:
   returns to `proposed` with a corrected contract and goes through admission
   again. This is the only way a frozen contract can change.
 
+**After the window.** Anyone may still report a mistake, at any time, in an
+ordinary issue. If it is confirmed, the maintainer adds a dated correction to the
+solution report and tells everyone who received the notice.
+
 ### Benchmark problems after resolution
 
 A benchmark problem is resolved when the threshold is first reached. Its
@@ -258,10 +290,9 @@ good. Improvements are proposed as new problems that link to the original.
 ## Conflicts of interest
 
 - A proposer may solve their own problem. The solution is labelled
-  `proposer-solution`, and any challenge to it is ruled on by someone else.
-- Nobody approves their own proposal, or rules on a challenge to their own
-  solution. The only exceptions to the first are the seeds and the temporary
-  founder exception ("Admitting a problem").
+  `proposer-solution`, and they cannot reject a challenge to it ("Challenges").
+- Nobody approves their own proposal. The only exceptions are the seeds and
+  the maintainer's own problems ("Admitting a problem").
 - Reviewers must declare in their review any close tie to the proposer or the
   solvers: same employer or lab, co-authors in the last 3 years, or family.
   The approval still counts, but it is labelled.
@@ -279,6 +310,27 @@ or [`governance/parameters.yaml`](governance/parameters.yaml).
 
 A rule change never applies retroactively. Problems keep the rules that were in
 force when they were admitted, unless a challenge reopens them.
+
+## If a community forms
+
+These rules are kept, but nothing below is in use: the project does not depend
+on it, and it starts only if enough people take part.
+
+**Reviewers.** Once there are 2 established reviewers who are not maintainers,
+the maintainer's own problems need their approval like any other.
+
+**Phase 1: elected council.** It begins once **15** contributors have each had
+at least one solution or review accepted in the last **6 months**. Anyone may
+open the issue that starts the election once the condition holds. The council
+has **5** maintainers, elected by established reviewers (one vote each) for
+**12-month** terms. The founding maintainer holds a guaranteed seat for the
+first term only and then stands for election like anyone else. The council
+decides by simple majority and publishes its minutes in the repository.
+
+**Phase 2: community rules.** Once the council has served one full term, rule
+changes are voted on by all established reviewers. A change passes with **two
+thirds** of the votes cast, provided at least **10** votes are cast. The council
+keeps day-to-day moderation and merging.
 
 ## Contact
 

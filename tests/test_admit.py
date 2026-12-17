@@ -145,17 +145,18 @@ def test_admitted_problem_yaml_is_valid(tmp_path):
 
 # ---------------------------------------------------------- founder exception
 
-PROBE_LINE = "\nPROBE: 2026-12-03, a private solution passed the verifier in Docker"
+OWN_LINES = {"REVIEW": "\nREVIEW: another model, report in this pull request",
+             "EXTERNAL": "\nEXTERNAL: Table 1 of the published article"}
 NO_REVIEWERS = admit.FounderContext(established=0, unresolved=0)
 
 
-def own_approval(probe=True):
-    return admit.Entry("mia", f"APPROVE: self (commit: {HEAD[:9]})\ndifficulty: 3" + (PROBE_LINE if probe else ""))
+def own_approval(lines=("REVIEW", "EXTERNAL")):
+    return admit.Entry("mia", f"APPROVE: self (commit: {HEAD[:9]})\ndifficulty: 3" + "".join(OWN_LINES[k] for k in lines))
 
 
 def founder_decide(context=NO_REVIEWERS, params=PARAMS, **kwargs):
     kwargs.setdefault("proposer", "mia")
-    kwargs.setdefault("days", 14)
+    kwargs.setdefault("days", 0)
     kwargs.setdefault("entries", [own_approval()])
     return admit.decide(cand(**kwargs), params, NOW, {"mia"}, nobody, context)
 
@@ -165,14 +166,24 @@ def test_founder_exception_admits_and_marks():
     assert d.admit and d.founder and d.difficulty == 3 and d.approvers == ["mia"]
 
 
-def test_founder_exception_waits_longer():
-    d = founder_decide(days=13)
+def test_founder_exception_has_its_own_waiting_period():
+    longer = copy.deepcopy(PARAMS)
+    longer["admission"]["founder_exception"]["min_open_days"] = 14
+    d = founder_decide(params=longer, days=13)
     assert not d.admit and "open 13 of 14 days" in d.reasons
+    # Without a waiting period for the maintainer, other people's proposals still have theirs.
+    other = founder_decide(proposer="alice", days=0, entries=[approve("mia", 4)])
+    assert not other.admit and "open 0 of 7 days" in other.reasons
 
 
-def test_founder_exception_needs_the_probe_line():
-    d = founder_decide(entries=[own_approval(probe=False)])
-    assert not d.admit and any("PROBE" in r for r in d.reasons)
+def test_founder_exception_needs_review_and_external_lines():
+    for given, absent in (("REVIEW", "EXTERNAL"), ("EXTERNAL", "REVIEW")):
+        d = founder_decide(entries=[own_approval([given])])
+        assert not d.admit and d.reasons == [f"founder exception: the maintainer's approval has no '{absent}:' line"]
+    # An empty line does not count, nor do lines split between two comments.
+    empty = admit.Entry("mia", own_approval(["EXTERNAL"]).body + "\nREVIEW:  ")
+    assert not founder_decide(entries=[empty]).admit
+    assert not founder_decide(entries=[own_approval(["REVIEW"]), own_approval(["EXTERNAL"])]).admit
 
 
 def test_founder_cannot_rule_on_objections_to_own_proposal():
@@ -195,7 +206,7 @@ def test_founder_exception_scope():
     off["admission"]["founder_exception"]["enabled"] = False
     assert not founder_decide(params=off).admit
     # Only a maintainer's own proposal: others cannot approve themselves.
-    other = admit.Entry("zoe", "APPROVE: self\ndifficulty: 3" + PROBE_LINE)
+    other = admit.Entry("zoe", "APPROVE: self\ndifficulty: 3" + "".join(OWN_LINES.values()))
     assert not founder_decide(proposer="zoe", entries=[other]).admit
     # Someone else's proposal still follows the normal rules.
     normal = founder_decide(proposer="alice", days=8, entries=[approve("mia", 4)])
@@ -310,3 +321,19 @@ def test_one_failing_candidate_does_not_stop_the_others(monkeypatch, tmp_path):
     assert any(admit.FAILED in line and line.startswith("first") for line in report)
     assert "second: admission pull request https://github.com/o/r/pull/2" in report
     assert restored == ["restore"]
+
+
+def test_independent_checks_are_validated(tmp_path):
+    for sub in ("governance", "schema"):
+        shutil.copytree(REPO / sub, tmp_path / sub)
+    shutil.copytree(REPO / "problems" / SEED, tmp_path / "problems" / SEED)
+    shutil.copytree(REPO / "solutions" / SEED, tmp_path / "solutions" / SEED)
+    path = tmp_path / "problems" / SEED / "problem.yaml"
+    text = path.read_text(encoding="utf-8")
+    block = yaml.safe_load(text)["verification"]
+    check = {"by": "Someone Else", "date": "2027-01-10", "url": "https://example.org/rerun"}
+    path.write_text(set_top_level(text, "verification", {**block, "independent_checks": [check]}), encoding="utf-8")
+    assert validate_problem.run(tmp_path).errors == []
+    del check["url"]
+    path.write_text(set_top_level(text, "verification", {**block, "independent_checks": [check]}), encoding="utf-8")
+    assert validate_problem.run(tmp_path).errors

@@ -13,14 +13,25 @@ but nobody does: it lacks funding, institutional incentive or time. Many such
 tasks are now within reach of AI agents, provided someone states them clearly
 and someone can check the results.
 
-Undone Science is an open platform where:
+Undone Science is an open laboratory, run by one person with AI agents, where:
 
-- **anyone proposes** a scientific problem, with an explicit rule for deciding
-  when it is solved;
-- **anyone joins with their own AI agent** to work on it, alone or together with
-  others;
-- **solutions are checked by machines where possible and by open human review
-  otherwise**, and the results are published as citable, reusable outputs.
+- **every problem has an explicit rule** for deciding when it is solved, public
+  and frozen before work on the solution starts;
+- **solutions are checked by machines**, against something from outside the
+  project whenever it exists;
+- **results are published** as citable, reusable outputs and sent to the people
+  they are meant to help;
+- **anyone can check, challenge, suggest or contribute**, but the project does
+  not depend on it.
+
+**Change of direction (December 2026).** The project was launched as a platform
+for a community. It had no outside contributors, and its tools worked for one
+person, so it was turned into a laboratory that is useful with or without
+others. The community rules are kept for the case that one forms
+([GOVERNANCE.md](../GOVERNANCE.md#if-a-community-forms)). The weak point of one
+person writing the problem, the verifier and the solution is that nobody
+independent catches a mistake in the approach. The answers to it are in
+[GOVERNANCE.md](../GOVERNANCE.md#the-maintainers-own-problems).
 
 **Initial focus.** Useful scientific work with checkable outputs:
 
@@ -51,13 +62,13 @@ checker** when the problem is not mathematical.
    and others) on their own machine and plan, following a plain-text protocol.
 4. **Machines check, humans decide.** Agents do the work and write review
    reports. Only humans approve, object and vote, one reviewer one vote.
-5. **Reputation, not money.** Credit is public, non-monetary and recomputable
+5. **Reputation, not money** (parked while there is one person). Credit is public, non-monetary and recomputable
    from the repository's history. If someone wants to offer a prize, they do so
    under their own terms.
 6. **Results must reach people.** A problem is resolved only once it has a
    solution report, a DOI and a notice to the people it was meant to help.
-7. **Hand over control on a schedule.** Governance moves from a founding
-   maintainer to an elected council when a measurable trigger is met.
+7. **Say who checked.** A result that nobody outside has checked is labelled as
+   such. Governance moves to an elected council only if a community forms.
 8. **Open by default.** Code under Apache-2.0, content under CC BY 4.0, open
    data only. Hidden benchmark data is published when the problem closes.
 
@@ -70,7 +81,8 @@ checker** when the problem is not mathematical.
                    │
    validate (CI) ──┤  schema, enabled contract type, data licences, ethics checklist
                    │
-     ≥ 2 approvals, ≥ 7 days, no open objection
+     the maintainer's own: adversarial review, external reference, no objection
+     anyone else's: maintainer's approval, ≥ 7 days, no open objection
                    │
                    ▼
    problems/<id>/  status: open      ← statement and contract frozen; difficulty set
@@ -126,12 +138,13 @@ contracts, which need 1 approval instead of 2.
 
 See [GOVERNANCE.md](../GOVERNANCE.md). In short:
 
-- **Admission**: automatic checks, plus 2 approvals from established reviewers
-  (90-day-old account, at least 1 accepted contribution, reputation at least
-  10), plus 7 days with no open objection.
-- **While there are no reviewers**, a maintainer's own proposal can be admitted
-  after 14 days without any objection, marked as not independently reviewed
-  (a temporary exception that lapses by itself).
+- **The maintainer's own problems**: automatic checks, an adversarial review by a
+  model from another developer, and an outside reference where one exists.
+  Marked as not independently reviewed.
+- **Other people's proposals**: automatic checks, the maintainer's approval, and
+  7 days with no open objection.
+- **If there are established reviewers** (30-day-old account, at least 1 accepted
+  contribution, reputation at least 10), 2 approvals from them are needed.
 - **Objections** must cite a ground: already solved, trivial or gameable,
   ethics, out of scope, licence, duplicate, or unclear.
 - **Ethics concerns** can be raised by anyone. They pause admission until a
@@ -151,6 +164,8 @@ points.
 - **Spam and frivolous challenges** cost points.
 
 ### 3.6 Governance
+
+Phases 1 and 2 are kept for the case that a community forms.
 
 | Phase | Who decides | Ends when |
 |---|---|---|
@@ -233,18 +248,14 @@ Still open:
 
 ## 6. Success criteria
 
-Six months after the public launch:
+The measure is useful results, not contributors. By 30 June 2027:
 
-- **20** problems admitted, at least **10** of them proposed by people other
-  than the founder;
-- **5** problems resolved by external participants;
-- at least **1** result used or cited by its beneficiary.
+- at least **5** problems resolved, with report, DOI and notice;
+- at least **2** of them checked by someone outside the project
+  (`verification.independent_checks`);
+- at least **1** result used, cited or corrected by the people it was meant for.
 
-If these are not met, revisit the design before adding features.
-
-After the MVP, seek partnerships with citizen-science communities (for example
-ReScience C, Zooniverse, Ibercivis), which can bring real problems and
-beneficiaries.
+If these are not met, revisit the choice of problems before adding features.
 
 ## 7. Open questions
 

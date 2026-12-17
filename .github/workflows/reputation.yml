@@ -1,11 +1,12 @@
-# Recomputes reputation daily and publishes it in the "[reputation] leaderboard"
-# issue, plus the full ledger as a workflow artifact. Anyone can rerun
+# Recomputes reputation and publishes it in the "[reputation] leaderboard" issue,
+# plus the full ledger as a workflow artifact. Anyone can rerun
 # tools/reputation.py and compare.
+#
+# Run by hand only: the project has one person, so there is nothing to rank. To
+# bring back the daily run, add a schedule (cron "23 6 * * *").
 name: reputation
 
 on:
-  schedule:
-    - cron: "23 6 * * *"
   workflow_dispatch:
 
 permissions:
