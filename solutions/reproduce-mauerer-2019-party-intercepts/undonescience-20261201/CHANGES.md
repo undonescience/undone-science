@@ -17,14 +17,15 @@ with `[Undone Science]`.
 
 ## Result
 
-The repaired script reproduces all 50 values of Table 1 and the footer (N, logLik,
-AIC, BIC). The largest relative difference from the deposited `Table1.txt` is
+The repaired script reproduces all 50 values and the footer (N, logLik, AIC, BIC)
+of the deposited `Table1.txt`. The largest relative difference is
 **1.7 × 10⁻¹⁴**. It also behaves correctly when the verifier removes the last
 5 respondents: N becomes 710, sample shares follow the data and the estimates
 change.
 
-This means the published Table 1 holds exactly, about seven years of
-package evolution later, once the renamed coefficients are mapped back.
+This means the deposited code and data still produce the deposited table, about
+seven years of package evolution later, once the renamed coefficients are mapped
+back. The comparison is with that file, not with the table printed in the article.
 
 ## Environment
 
@@ -51,4 +52,4 @@ For the authors or for Dataverse:
 - either pin `mlogit < 1.1`, or use the new coefficient names.
 
 The second fix matters because the failure is silent: the table is written,
-but it is empty.
+but its intercepts and standard errors are `NA`.
