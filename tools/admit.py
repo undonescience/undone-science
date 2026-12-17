@@ -21,6 +21,14 @@ A candidate is admitted when:
   - at least one approval suggests a difficulty ("difficulty: N"). The
     admitted difficulty is the median of the suggestions.
 
+Founder exception (GOVERNANCE.md, "Founder proposals while there are no
+reviewers"): a maintainer's own proposal pull request that cannot be approved
+the normal way may be admitted on their own approval, under stricter
+conditions, until there are enough established reviewers.
+
+An "APPROVE:" from anyone who is neither a maintainer nor an established
+reviewer is ignored altogether.
+
 Admission: the proposal pull request, if any, is merged; then a pull request
 moves proposals/<id>/ to problems/<id>/ with status open and the difficulty,
 and auto-merges once its checks pass. People decide (approvals, objections,
@@ -49,6 +57,8 @@ import yaml  # noqa: E402
 DIFFICULTY = re.compile(r"difficulty\s*[:=]\s*(\d{1,2})\b", re.IGNORECASE)
 COMMIT = re.compile(r"commit\s*[:=]\s*([0-9a-f]{7,40})\b", re.IGNORECASE)
 NO_DIFFICULTY_MARK = "<!-- admit:no-difficulty -->"
+PROBE = re.compile(r"^PROBE:[ \t]*\S", re.MULTILINE)
+UNREVIEWED_KEY = "admitted_without_review"   # set in problem.yaml under the founder exception
 
 
 @dataclass
@@ -96,20 +106,32 @@ class Decision:
     reasons: list[str]
     difficulty: int | None = None
     approvers: list[str] = field(default_factory=list)
+    founder: bool = False          # decided under the founder exception
 
 
-def decide(c: Candidate, params: dict, now: dt.datetime, maintainers: set[str], is_reviewer) -> Decision:
-    """Pure decision. is_reviewer(handle) -> bool says whether a handle is an established reviewer."""
+@dataclass
+class FounderContext:
+    """What the founder exception depends on beyond the proposal itself."""
+    established: int               # established reviewers who are not maintainers
+    unresolved: int                # problems admitted under the exception and not yet resolved or closed
+
+
+def founder_candidate(c: Candidate, params: dict, maintainers: set[str]) -> bool:
+    """Whether the founder exception could apply to this candidate at all."""
+    exc = params["admission"].get("founder_exception") or {}
+    return bool(exc.get("enabled")
+                and params["governance"]["phase"] == 0
+                and c.kind == "pr"
+                and c.pid not in params["admission"].get("seed_exception_ids", [])
+                and c.proposer.lower() in {m.lower() for m in maintainers})
+
+
+def decide(c: Candidate, params: dict, now: dt.datetime, maintainers: set[str], is_reviewer,
+           founder: FounderContext | None = None) -> Decision:
+    """Pure decision. is_reviewer(handle) -> bool says whether a handle is an established reviewer.
+    Without a FounderContext the founder exception is not available."""
     adm, labels = params["admission"], params["project"]["labels"]
     reasons: list[str] = []
-
-    open_for = now - c.opened
-    if open_for < dt.timedelta(days=adm["min_open_days"]):
-        reasons.append(f"open {open_for.days} of {adm['min_open_days']} days")
-
-    objections = [e for e in c.entries if e.is_objection]
-    if objections and labels["objections_resolved"] not in c.labels:
-        reasons.append(f"{len(objections)} objection(s) without a maintainer ruling (label '{labels['objections_resolved']}')")
 
     if c.stray:
         reasons.append("the pull request also changes files outside proposals/" + c.pid + "/: "
@@ -131,15 +153,49 @@ def decide(c: Candidate, params: dict, now: dt.datetime, maintainers: set[str], 
         if own and not (seed and e.author.lower() in maintainers_l):
             continue
         eligible.append(e)
+    # Anyone can write "APPROVE:". Only a maintainer or an established reviewer is an approver,
+    # and only their suggestions set the difficulty (GOVERNANCE.md, "Roles").
+    reviewers = {a for a in {e.author for e in eligible} if is_reviewer(a)}
+    eligible = [e for e in eligible if e.author in reviewers or e.author.lower() in maintainers_l]
     approvers = sorted({e.author for e in eligible}, key=str.lower)
 
     phase = params["governance"]["phase"]
     needed = adm["subproblem_min_approvals"] if c.parent else adm["min_approvals"]
-    reviewer_approvals = [a for a in approvers if is_reviewer(a)]
+    reviewer_approvals = [a for a in approvers if a in reviewers]
     by_maintainer = any(a.lower() in maintainers_l for a in approvers)
-    if not ((phase == 0 and by_maintainer) or len(reviewer_approvals) >= needed):
+    approved = (phase == 0 and by_maintainer) or len(reviewer_approvals) >= needed
+
+    # The normal route comes first; the exception is only a fallback.
+    exception = (not approved and founder is not None and founder_candidate(c, params, maintainers)
+                 and founder.established < adm["min_approvals"])
+    exc = adm.get("founder_exception") or {}
+    if exception:
+        own = [e for e in c.entries if e.is_approval and e.author.lower() in maintainers_l
+               and e.approves_commit(c.head or "")]
+        eligible += [e for e in own if e not in eligible]
+        approvers = sorted({e.author for e in eligible}, key=str.lower)
+        if not own:
+            reasons.append("founder exception: no maintainer approval")
+        elif not any(PROBE.search(e.body) for e in own):
+            reasons.append("founder exception: the maintainer's approval has no 'PROBE:' line")
+        if founder.unresolved >= exc["max_unresolved"]:
+            reasons.append(f"founder exception: {founder.unresolved} of {exc['max_unresolved']} "
+                           "unreviewed problems are still unresolved")
+    elif not approved:
         reasons.append(f"approvals: {len(reviewer_approvals)} from established reviewers, {needed} needed"
                        + (" (or one maintainer approval in phase 0)" if phase == 0 else ""))
+
+    min_days = exc["min_open_days"] if exception else adm["min_open_days"]
+    open_for = now - c.opened
+    if open_for < dt.timedelta(days=min_days):
+        reasons.append(f"open {open_for.days} of {min_days} days")
+
+    objections = [e for e in c.entries if e.is_objection]
+    if objections and exception:
+        # Nobody rules on objections to their own proposal.
+        reasons.append(f"{len(objections)} objection(s): under the founder exception only their author can withdraw them")
+    elif objections and labels["objections_resolved"] not in c.labels:
+        reasons.append(f"{len(objections)} objection(s) without a maintainer ruling (label '{labels['objections_resolved']}')")
 
     if stale:
         reasons.append(f"{stale} approval(s) do not name the current commit {(c.head or '')[:7]} of the pull request "
@@ -151,12 +207,18 @@ def decide(c: Candidate, params: dict, now: dt.datetime, maintainers: set[str], 
     if difficulty is None:
         reasons.append("no approval suggests a difficulty ('difficulty: N')")
 
-    return Decision(not reasons, reasons, difficulty, approvers)
+    return Decision(not reasons, reasons, difficulty, approvers, exception)
 
 
-def admitted_text(text: str, difficulty: int) -> str:
+def admitted_text(text: str, difficulty: int, founder: bool = False) -> str:
     text = set_top_level(text, "status", "open")
-    return set_top_level(text, "difficulty", difficulty)
+    text = set_top_level(text, "difficulty", difficulty)
+    return set_top_level(text, UNREVIEWED_KEY, True) if founder else text
+
+
+def count_unreviewed(root: Path) -> int:
+    docs = (load_yaml(p) for p in (root / "problems").glob("*/problem.yaml"))
+    return sum(1 for d in docs if d.get(UNREVIEWED_KEY) and d["status"] not in ("resolved", "closed"))
 
 
 # ----------------------------------------------------------------- GitHub side
@@ -233,18 +295,28 @@ def pr_candidates(repo: str, params: dict) -> list[Candidate]:
 
 def reviewer_checker(repo: str, root: Path, params: dict):
     cache: dict[str, bool] = {}
-    totals: dict | None = None
+    ledger = None
 
     def check(handle: str) -> bool:
-        nonlocal totals
+        nonlocal ledger
         if handle not in cache:
             import reputation
-            if totals is None:
-                totals = reputation.compute(root, reputation.collect(repo, root, params), params).totals()
-            checks = reputation.reviewer_status(handle, repo, totals, params, dt.date.today())
+            if ledger is None:
+                ledger = reputation.compute(root, reputation.collect(repo, root, params), params)
+            checks = reputation.reviewer_status(handle, repo, ledger, params, dt.date.today())
             cache[handle] = all(ok for ok, _ in checks)
         return cache[handle]
     return check
+
+
+def count_established(repo: str, root: Path, params: dict, exclude: set[str], is_reviewer) -> int:
+    """Established reviewers other than the maintainers. Only accounts with enough
+    reputation can qualify, so only those are checked."""
+    import reputation
+    totals = reputation.compute(root, reputation.collect(repo, root, params), params).totals()
+    skip = {h.lower() for h in exclude}
+    return sum(1 for handle, points in totals.items()
+               if points >= params["reviewer"]["min_reputation"] and handle not in skip and is_reviewer(handle))
 
 
 def git(*args: str, root: Path) -> str:
@@ -257,7 +329,7 @@ def open_admission_pr(repo: str, root: Path, c: Candidate, d: Decision) -> str:
     git("switch", "-C", branch, "origin/main", root=root)
     git("mv", f"proposals/{c.pid}", f"problems/{c.pid}", root=root)
     path = root / "problems" / c.pid / "problem.yaml"
-    path.write_text(admitted_text(path.read_text(encoding="utf-8"), d.difficulty), encoding="utf-8")
+    path.write_text(admitted_text(path.read_text(encoding="utf-8"), d.difficulty, d.founder), encoding="utf-8")
     report = validate_problem.run(root, [root / "problems" / c.pid])
     if not report.ok:
         raise RuntimeError("admitted problem does not validate: " + "; ".join(m for _, m in report.errors))
@@ -267,11 +339,16 @@ def open_admission_pr(repo: str, root: Path, c: Candidate, d: Decision) -> str:
     source = f"#{c.number}"
     body = (f"Admits `{c.pid}`: conditions met in {source} (approved by {', '.join('@' + a for a in d.approvers)}; "
             f"difficulty {d.difficulty}, median of the suggestions; no open objection).\n\n"
+            + ("**Admitted without independent review**, under the founder exception (GOVERNANCE.md).\n\n"
+               if d.founder else "") +
             "Opened by the admit workflow (tools/admit.py); merges automatically when the checks pass.")
     url = gh.run(["pr", "create", "--repo", repo, "--base", "main", "--head", branch,
                   "--title", f"Admit {c.pid}", "--body", body]).strip()
     gh.run(["pr", "merge", url, "--repo", repo, "--auto", "--merge"])
     return url
+
+
+FAILED = "admission failed:"
 
 
 def run(repo: str, root: Path, dry_run: bool) -> list[str]:
@@ -290,30 +367,44 @@ def run(repo: str, root: Path, dry_run: bool) -> list[str]:
                     f"Admitted: `problems/{c.pid}/` is on main. Its collaboration board is opened by the board workflow."])
         candidates.remove(c)
 
+    # Read before the loop: opening an admission pull request switches the working tree.
+    context = None
+    if any(founder_candidate(c, params, mtn) for c in candidates):
+        context = FounderContext(count_established(repo, root, params, mtn, is_reviewer), count_unreviewed(root))
+
     for c in candidates:
-        if gh.run_json(["pr", "list", "--repo", repo, "--head", f"admit/{c.pid}", "--state", "open", "--json", "number"]):
-            report.append(f"{c.pid}: admission pull request already open")
-            continue
-        d = decide(c, params, now, mtn, is_reviewer)
-        if not d.admit:
-            report.append(f"{c.pid} (#{c.number}): not yet: " + "; ".join(d.reasons))
-            if (not dry_run and any("difficulty" in r for r in d.reasons) and len(d.reasons) == 1
-                    and not any(NO_DIFFICULTY_MARK in e.body for e in c.entries)):
-                gh.run(["issue", "comment", str(c.number), "--repo", repo, "--body",
-                        f"{NO_DIFFICULTY_MARK}All admission conditions are met except one: no approval suggests a "
-                        "difficulty. An approving reviewer, please add a comment with `difficulty: N` (1-10)."])
-            continue
-        report.append(f"{c.pid} (#{c.number}): admissible, difficulty {d.difficulty}, approved by {', '.join(d.approvers)}")
-        if dry_run:
-            continue
-        if c.kind == "pr":
-            # Pinned to the commit that was read and approved: refused if the pull request changed since.
-            gh.run(["pr", "merge", str(c.number), "--repo", repo, "--merge", "--match-head-commit", c.head])
-        url = open_admission_pr(repo, root, c, d)
-        gh.run(["issue", "comment", str(c.number), "--repo", repo, "--body",
-                f"Admission conditions met (approved by {', '.join('@' + a for a in d.approvers)}; difficulty "
-                f"{d.difficulty}). Admission pull request: {url}"])
-        report.append(f"{c.pid}: admission pull request {url}")
+        try:
+            if gh.run_json(["pr", "list", "--repo", repo, "--head", f"admit/{c.pid}", "--state", "open", "--json", "number"]):
+                report.append(f"{c.pid}: admission pull request already open")
+                continue
+            d = decide(c, params, now, mtn, is_reviewer, context)
+            if d.admit and d.founder:
+                context.unresolved += 1
+            if not d.admit:
+                report.append(f"{c.pid} (#{c.number}): not yet: " + "; ".join(d.reasons))
+                if (not dry_run and any("difficulty" in r for r in d.reasons) and len(d.reasons) == 1
+                        and not any(NO_DIFFICULTY_MARK in e.body for e in c.entries)):
+                    gh.run(["issue", "comment", str(c.number), "--repo", repo, "--body",
+                            f"{NO_DIFFICULTY_MARK}All admission conditions are met except one: no approval suggests a "
+                            "difficulty. An approving reviewer, please add a comment with `difficulty: N` (1-10)."])
+                continue
+            report.append(f"{c.pid} (#{c.number}): admissible, difficulty {d.difficulty}, approved by {', '.join(d.approvers)}"
+                          + (" (founder exception)" if d.founder else ""))
+            if dry_run:
+                continue
+            if c.kind == "pr":
+                # Pinned to the commit that was read and approved: refused if the pull request changed since.
+                gh.run(["pr", "merge", str(c.number), "--repo", repo, "--merge", "--match-head-commit", c.head])
+            url = open_admission_pr(repo, root, c, d)
+            gh.run(["issue", "comment", str(c.number), "--repo", repo, "--body",
+                    f"Admission conditions met (approved by {', '.join('@' + a for a in d.approvers)}; difficulty "
+                    f"{d.difficulty}). Admission pull request: {url}"])
+            report.append(f"{c.pid}: admission pull request {url}")
+        except Exception as exc:  # one candidate must not keep the others waiting
+            report.append(f"{c.pid} (#{c.number}): {FAILED} {exc}")
+            if not dry_run:
+                # Half-made changes must not reach the next candidate's commit.
+                git("restore", "--source=HEAD", "--staged", "--worktree", "proposals", "problems", root=root)
     return report
 
 
@@ -326,9 +417,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     utf8_output()
     repo = args.repo or load_params(REPO_ROOT)["project"]["repository"]
-    for line in run(repo, REPO_ROOT, args.dry_run):
+    report = run(repo, REPO_ROOT, args.dry_run)
+    for line in report:
         print(line)
-    return 0
+    return 1 if any(FAILED in line for line in report) else 0
 
 
 if __name__ == "__main__":

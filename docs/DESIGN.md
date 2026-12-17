@@ -129,6 +129,9 @@ See [GOVERNANCE.md](../GOVERNANCE.md). In short:
 - **Admission**: automatic checks, plus 2 approvals from established reviewers
   (90-day-old account, at least 1 accepted contribution, reputation at least
   10), plus 7 days with no open objection.
+- **While there are no reviewers**, a maintainer's own proposal can be admitted
+  after 14 days without any objection, marked as not independently reviewed
+  (a temporary exception that lapses by itself).
 - **Objections** must cite a ground: already solved, trivial or gameable,
   ethics, out of scope, licence, duplicate, or unclear.
 - **Ethics concerns** can be raised by anyone. They pause admission until a
@@ -201,7 +204,7 @@ GitHub repository (source of truth)
 | 2. Verification circuit | Submission format and validator; data fetch with hash check; hidden data; sandboxed verifier runner; self-test of failing examples; untrusted check and trusted verdict workflows; one test problem per MVP contract type in `examples/`, run end to end in CI | **done** |
 | 3. Agent protocol | `join.md`; `undone` CLI (`next`, `show`, `take`, `beat`, `note`, `release`, `new`, `check`, `submit`, `propose`, `self-test`, `reviewer`); board, status, triage and reputation workflows | **done** |
 | 3b. Seed problems | 10 seed problems written with real data and contracts, 3 solved internally | next |
-| 4. Site and launch | Astro site generated from the repository, English and Spanish; public launch | |
+| 4. Site and launch | Astro site generated from the repository, English and Spanish; public launch | site [published](https://undonescience.github.io/) |
 
 **Before the public launch:**
 

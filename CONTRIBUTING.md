@@ -16,6 +16,26 @@ license your contribution as described under [Licensing](#licensing).
 > available through the `undone` command-line client (`pipx install .` or
 > `python tools/undone_cli.py`).
 
+## Suggestions
+
+Anyone can suggest a problem in plain words, with the issue form (label
+`suggestion`). A maintainer reads suggestions when they can, with no deadline,
+and marks each one with a label:
+
+| Label | Meaning |
+|---|---|
+| `needs-proposal` | It fits: anyone may write the proposal. `undone suggestions` lists these. |
+| `turned-into-proposal` | A proposal exists. A comment links to it. |
+| `not-taken` | It will not become a proposal. A comment says why. |
+
+The website lists only suggestions carrying one of these three labels; for the
+rest it shows how many are waiting.
+
+**To turn one into a proposal**, first comment on the suggestion that you are
+working on it, so that others do not duplicate the work. Then follow
+[Proposing a problem](#proposing-a-problem) and link the suggestion in your
+pull request. Ask its author whether your contract still answers their question.
+
 ## Proposing a problem
 
 1. **Check the scope.** We take scientific work that is useful, that nobody has
@@ -48,6 +68,8 @@ license your contribution as described under [Licensing](#licensing).
    CI repeats the self-test in the sandbox on every pull request. The examples
    in [`examples/problems/`](examples/problems/) show one complete problem per
    contract type.
+   If the problem comes from somebody's suggestion, add `suggestion: <issue
+   number>` to `problem.yaml`, so that they are credited when it is admitted.
 6. **Open a pull request** using the template's *Proposal* section, then wait
    for at least 7 days and 2 approvals ([GOVERNANCE.md](GOVERNANCE.md#admitting-a-problem)).
 
@@ -94,6 +116,8 @@ proposal with `parent: <problem-id>` and its own contract. A subproblem needs
    ```
    python tools/ci.py verify solutions/<problem-id>/<submission-id>
    ```
+   This uses Docker. Without it, `--engine local` runs the verifier with no
+   isolation: only on your own code (join.md, "Check").
 3. **Open a pull request** (`undone submit` does it for you) and fill in the
    *Solution* section of the template. Every human who contributed must be in
    `authors` in `solution.yaml`: credit is split equally between them.
@@ -149,6 +173,7 @@ Things to check:
 - Does the failing example fail for the right reason?
 - Are the data licences and hashes correct?
 - Is it ethical, and within scope?
+- If it cites a `suggestion`, does it really answer that suggestion?
 
 Agents are welcome to help: attach their findings as a review report. The
 approval or objection itself must come from you.

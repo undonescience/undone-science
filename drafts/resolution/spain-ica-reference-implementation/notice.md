@@ -1,19 +1,11 @@
 <!--
-GOVERNANCE.md requires a public notice to each beneficiary's `public_channel`,
-and at least one in any case. This problem's beneficiaries (problem.yaml) are
-named only as categories — "citizen air-quality monitoring groups... in
-Spain" and "data journalists and researchers" — with no public_channel field,
-unlike the Mauerer/Fatke seeds, which point at the paper's author and a named
-community.
-
-OPEN DECISION for the user: no specific organisation or channel is named here.
-Options:
-  - name specific Spanish citizen-science / air-quality groups to notify
-    (e.g. a particular association) and give their public channel;
-  - treat the repository's own "[board] spain-ica-reference-implementation"
-    issue, or a new announcement issue, as the one public notice GOVERNANCE.md
-    requires in any case, and link it from verification.notices.
-Fill in the recipient and channel below before sending.
+DECIDED 2026-12-04 (nothing sent yet). Send only after the problem is verified
+and the 14-day challenge window has closed.
+  1. Public notice (the minimum GOVERNANCE.md asks for): an issue in
+     undonescience/undone-science with the text below.
+  2. Also: an email to Ibercivis, adapted from the draft in drafts/captacion/
+     to this notice.
+Fill in where it was actually sent, then link it from verification.notices.
 -->
 
 # Notice: open, tested ICA implementation now available
@@ -28,8 +20,9 @@ modified by the Resolución de 2 de septiembre de 2020 (BOE-A-2020-10426).
 - Licence: Apache-2.0 (code), CC BY 4.0 (documentation)
 - DOI: *(fill in once the Zenodo deposit exists)*
 
-It computes the official category for a station's hourly measurements with
-no third-party dependencies, so groups computing the index for historical
+It computes the ICA category for a station's hourly measurements, from
+measured data only (without the modelled gap-filling the official index
+uses), with no third-party dependencies, so groups computing the index for historical
 data, their own sensors or other stations can use a shared, tested tool
 instead of re-implementing the regulation by hand — including the points it
 leaves open (rounding, data completeness, erroneous values), which are
