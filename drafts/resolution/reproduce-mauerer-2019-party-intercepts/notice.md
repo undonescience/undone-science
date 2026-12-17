@@ -7,6 +7,9 @@ and the 14-day challenge window has closed.
      button (doi:10.7910/DVN/PIV1KX) or their institutional page. No contact
      details have been searched yet.
 Fill in where it was actually sent, then link it from verification.notices.
+
+2026-12-17: the maintainer emailed the author an early heads-up about the
+published article (not the resolution notice). Items 1 and 2 are still to do.
 -->
 
 # Notice: a working replication package for Mauerer (2019), Table 1
@@ -25,15 +28,16 @@ failed in Trisovic et al.'s (2022) large-scale re-execution study
   and original script keep their CC0-1.0 licence
 - DOI: *(fill in once the Zenodo deposit exists)*
 
-Table 1 reproduces exactly (largest relative difference 1.7 × 10⁻¹⁴) in a
-pinned, offline R 4.4.2 environment. The original failure was silent: an API
+The repaired script regenerates the deposited `Table1.txt` (largest relative
+difference 1.7 × 10⁻¹⁴) in a pinned, offline R 4.4.2 environment. The comparison
+is with that file, not with the table printed in the article. The original failure was silent: an API
 change in the `mlogit` package (version ≥ 1.1 renamed coefficient labels)
 turned a coefficient lookup into `NA` without the script reporting an error.
 Every change made to the original script is documented, with its reason, in
 `CHANGES.md`.
 
-We would welcome the author's and the journal's view on whether this
-confirms Table 1 as published.
+We would welcome the author's and the journal's view on whether anything here
+is wrong, and on whether the deposited file matches Table 1 as published.
 
 Questions or corrections: open an issue on the repository, or write to
 undonescience@proton.me.
