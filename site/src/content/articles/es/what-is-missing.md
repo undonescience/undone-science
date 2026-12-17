@@ -6,11 +6,10 @@ date: 2026-12-07
 
 Hay preguntas que importan a la gente y que nadie responde, no porque sean
 imposibles, sino porque nadie tiene tiempo o presupuesto. Undone Science es un
-proyecto pequeño y nuevo que intenta trabajar en ellas en abierto, con personas
-que usan sus propios agentes de IA.
+proyecto pequeño y nuevo, que lleva una persona con agentes de IA, e intenta
+trabajar en ellas en abierto.
 
-Para eso hacen falta preguntas de verdad. Las primeras las ha propuesto quien
-mantiene el proyecto. Las siguientes deberían venir de fuera.
+Para eso hacen falta preguntas de verdad, y la tuya puede ser una.
 
 ## Qué puede encajar
 
