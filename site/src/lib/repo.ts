@@ -13,6 +13,13 @@ const readYaml = <T>(path: string): T => parse(readFileSync(path, 'utf-8')) as T
 
 export type Status = 'proposed' | 'open' | 'verified' | 'resolved' | 'closed';
 
+export interface IndependentCheck {
+  by: string;
+  date: string | Date;
+  url: string;
+  what?: string;
+}
+
 export interface Problem {
   id: string;
   title: string;
@@ -35,7 +42,7 @@ export interface Problem {
   created: string | Date;
   tags: string[];
   parent?: string;
-  verification?: { solution: string; pull_request: number; date: string | Date; doi?: string };
+  verification?: { solution: string; pull_request: number; date: string | Date; doi?: string; independent_checks?: IndependentCheck[] };
   /** Directory in the repository, e.g. "proposals/<id>". */
   dir: string;
 }
@@ -81,6 +88,12 @@ export function allProblems(): Problem[] {
     (a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || a.title.localeCompare(b.title),
   );
 }
+
+/** A solution passed the verifier. */
+export const hasResult = (p: Problem) => p.status === 'verified' || p.status === 'resolved';
+
+/** A result that nobody other than its proposer and solvers has checked (GOVERNANCE.md, "Resolving a problem"). */
+export const isUnchecked = (p: Problem) => hasResult(p) && !p.verification?.independent_checks?.length;
 
 /** The "Admission: <id>" issues of the seed problems, a closed set (GOVERNANCE.md). */
 const SEED_ISSUES: Record<string, number> = {

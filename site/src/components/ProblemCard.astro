@@ -1,6 +1,6 @@
 ---
 import { dictionary, href, localised, tagLabel, type Locale } from '../i18n';
-import type { Problem } from '../lib/repo';
+import { isUnchecked, type Problem } from '../lib/repo';
 
 interface Props {
   problem: Problem;
@@ -16,6 +16,7 @@ const text = localised(problem, locale);
 <article class="card">
   <p class="meta">
     <span class={`badge ${problem.status}`}>{t.status[problem.status]}</span>
+    {isUnchecked(problem) && <span class="unchecked">{t.check.none}</span>}
     <span>{t.contract[problem.contract.type]}</span>
     <span>{t.card.difficulty}: {problem.difficulty ? `${problem.difficulty}/10` : t.card.unrated}</span>
   </p>

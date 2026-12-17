@@ -17,7 +17,9 @@ Node 22.12 or newer is needed.
 
 ## Figures on the home page
 
-The counts of open problems and proposals come from the repository. The number
+The counts of verified results, open problems and proposals come from the
+repository. The label "No independent check yet" disappears when
+`verification.independent_checks` has an entry. The number
 of people with active claims comes from the boards: outside pull requests, the
 `site` workflow writes `activity.json` with `tools/board.py activity`, and runs
 every hour, so the figure can be an hour or two behind. A count of zero is not

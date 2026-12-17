@@ -4,7 +4,7 @@ import { dictionary, href, langParam, LOCALES, localeOf, localised, tagLabel } f
 import { openChallenge } from '../../../i18n/challenge';
 import { participate } from '../../../i18n/participate';
 import plain from '../../../i18n/plain.json';
-import { allProblems, discussionUrl, REPO_URL, safeUrl, treeUrl, type Problem } from '../../../lib/repo';
+import { allProblems, discussionUrl, isUnchecked, REPO_URL, safeUrl, treeUrl, type Problem } from '../../../lib/repo';
 
 export function getStaticPaths() {
   return allProblems().flatMap((problem) =>
@@ -40,6 +40,7 @@ const challenge = openChallenge([problem], locale);
     <h1 lang={text.lang}>{text.title}</h1>
     {text.summary && <p class="lead">{text.summary}</p>}
     {t.problem.canonical && <p class="notice">{t.problem.canonical}</p>}
+    {isUnchecked(problem) && <p class="notice"><strong>{t.check.none}.</strong> {t.check.help}</p>}
     {challenge && <p class="notice"><strong>{challenge.title}.</strong> {challenge.text}</p>}
     {simple && (
       <section class="panel summary-panel">
@@ -135,6 +136,16 @@ const challenge = openChallenge([problem], locale);
                 <>
                   <dt>{t.problem.doi}</dt>
                   <dd><a href={`https://doi.org/${v.doi}`}>{v.doi}</a></dd>
+                </>
+              )}
+              {v.independent_checks && v.independent_checks.length > 0 && (
+                <>
+                  <dt>{t.check.title}</dt>
+                  {v.independent_checks.map((c) => (
+                    <dd>
+                      {safeUrl(c.url) ? <a href={safeUrl(c.url)} rel="nofollow">{c.by}</a> : c.by}, {date(c.date)}{c.what && `: ${c.what}`}
+                    </dd>
+                  ))}
                 </>
               )}
             </>
