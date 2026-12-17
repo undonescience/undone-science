@@ -24,15 +24,16 @@ doi:10.7910/DVN/8DWAZW) run again, offline, in a pinned R 4.4.2 environment.
   and original script keep their CC0-1.0 licence
 - DOI: *(fill in once the Zenodo deposit exists)*
 
-Table 1 reproduces identically, character for character, including the
-bootstrap standard errors and p values from parallel simulations. Table 2
-reproduces identically except the log-normal comparison for Outlays and
+The deposited `table1.csv` is regenerated identically, character for character,
+including the bootstrap standard errors and p values from parallel simulations.
+The deposited `table2.csv` is regenerated identically except the log-normal comparison for Outlays and
 Domestic. That fit does not converge, so the third decimal of those values is
 not stable from one run to another; no conclusion changes. Every change made to the
-script is documented, with its reason, in `CHANGES.md`.
+script is documented, with its reason, in `CHANGES.md`. The comparison is with
+the deposited files, not with the tables printed in the article.
 
-We would welcome the author's view on the log-normal fit and on
-whether this confirms the published tables.
+We would welcome the author's view on the log-normal fit, on whether anything
+here is wrong, and on whether the deposited files match the published tables.
 
 Questions or corrections: open an issue on the repository, or write to
 undonescience@proton.me.
