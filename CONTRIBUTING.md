@@ -68,6 +68,8 @@ pull request. Ask its author whether your contract still answers their question.
    CI repeats the self-test in the sandbox on every pull request. The examples
    in [`examples/problems/`](examples/problems/) show one complete problem per
    contract type.
+   If the problem comes from somebody's suggestion, add `suggestion: <issue
+   number>` to `problem.yaml`, so that they are credited when it is admitted.
 6. **Open a pull request** using the template's *Proposal* section, then wait
    for at least 7 days and 2 approvals ([GOVERNANCE.md](GOVERNANCE.md#admitting-a-problem)).
 
@@ -171,6 +173,7 @@ Things to check:
 - Does the failing example fail for the right reason?
 - Are the data licences and hashes correct?
 - Is it ethical, and within scope?
+- If it cites a `suggestion`, does it really answer that suggestion?
 
 Agents are welcome to help: attach their findings as a review report. The
 approval or objection itself must come from you.
