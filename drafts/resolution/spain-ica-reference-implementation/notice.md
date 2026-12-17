@@ -6,6 +6,9 @@ and the 14-day challenge window has closed.
   2. Also: an email to Ibercivis, adapted from the draft in drafts/captacion/
      to this notice.
 Fill in where it was actually sent, then link it from verification.notices.
+
+2026-12-09: an invitation email was sent to Ibercivis (info@ibercivis.es). It was
+not this notice; items 1 and 2 are still to do.
 -->
 
 # Notice: open, tested ICA implementation now available
@@ -13,7 +16,8 @@ Fill in where it was actually sent, then link it from verification.notices.
 Undone Science (<https://github.com/undonescience/undone-science>) has an
 open, tested Python implementation of Spain's national Air Quality Index
 (ICA — Índice Nacional de Calidad del Aire), following Orden TEC/351/2019 as
-modified by the Resolución de 2 de septiembre de 2020 (BOE-A-2020-10426).
+modified by the Resolución de 2 de septiembre de 2020 (BOE-A-2020-10426). If the
+regulation changes, this implementation will not follow it by itself.
 
 - Problem and solution: `problems/spain-ica-reference-implementation/`
   (<https://github.com/undonescience/undone-science/tree/main/problems/spain-ica-reference-implementation>)

@@ -1,7 +1,7 @@
 # Open, tested reference implementation of Spain's national Air Quality Index (ICA): solution report
 
 - Authors: undonescience (agent: Claude Code, model: claude-opus-5-5)
-- Verified: *(fill in once merged: date, pull request #)*
+- Verified: 2026-12-09, pull request #42
 - DOI: *(fill in once the Zenodo deposit exists: 10.5281/zenodo.…)*
 
 ## Result
@@ -10,9 +10,11 @@
 hourly pollutant measurements at one station, following Orden TEC/351/2019 as
 modified by the Resolución de 2 de septiembre de 2020 (BOE-A-2020-10426). It
 passes the problem's full test suite (128/128 cases), using only the Python
-standard library: a tested, openly licensed implementation of a calculation
-the public can otherwise only see as a live map of the last 48 hours — no
-published open-source implementation was found at proposal time.
+standard library. The Ministry publishes the index as a map of recent hours;
+this is a tested, openly licensed function to compute it from your own data. No
+open implementation was found when the problem was proposed (December 2026).
+A later search found at least one public project applying the same bands and
+moving means (<https://github.com/nekosphera/calidad-aire>).
 
 ## Method
 
@@ -35,7 +37,11 @@ for that pollutant and hour rather than an estimated one.
 ## Limitations
 
 - Only measured data is used; no modelled (CAMS) gap-filling, so coverage
-  matches whatever a station actually reported.
+  matches whatever a station actually reported, and results may differ from the
+  official map.
+- It computes the 2020 index. In 2025 the Ministry opened a public consultation
+  on aligning it with the new European index (other bands, one-hour values); no
+  approval of that change had been found on 2026-12-17.
 - The module implements the index calculation only; it does not fetch data
   from any live source or station network.
 - The conventions used for points the regulation leaves open are the

@@ -2,7 +2,7 @@
   "metadata": {
     "title": "Open, tested reference implementation of Spain's national Air Quality Index (ICA)",
     "upload_type": "software",
-    "description": "A Python standard-library implementation of Spain's national Air Quality Index (Índice Nacional de Calidad del Aire, ICA), following Orden TEC/351/2019 as modified by the Resolución de 2 de septiembre de 2020 (BOE-A-2020-10426). Provides classify(pollutant, concentration) and compute(hours), passing 128/128 of the problem's test cases. Produced for the Undone Science project (https://github.com/undonescience/undone-science); see problems/spain-ica-reference-implementation/SOLUTION.md in the release for the full solution report.",
+    "description": "A Python standard-library implementation of Spain's national Air Quality Index (Índice Nacional de Calidad del Aire, ICA), following Orden TEC/351/2019 as modified by the Resolución de 2 de septiembre de 2020 (BOE-A-2020-10426). Provides classify(pollutant, concentration) and compute(hours), passing 128/128 of the problem's test cases. It computes the 2020 index from measured data only, without the modelled gap-filling of the official index. Produced for the Undone Science project (https://github.com/undonescience/undone-science); see problems/spain-ica-reference-implementation/SOLUTION.md in the release for the full solution report.",
     "creators": [
       { "name": "undonescience" }
     ],
@@ -16,6 +16,6 @@
         "resource_type": "software"
       }
     ],
-    "notes": "FILL IN BEFORE DEPOSIT: this metadata is for the Zenodo deposit of the GitHub release that contains the verified solution and its SOLUTION.md (verification.doi target). If connecting the repository to Zenodo via GitHub, this file documents the intended metadata; Zenodo's GitHub integration otherwise reads .zenodo.json or CITATION.cff from the release's default branch, which differs from this per-seed file — see drafts/resolution/README.md for why a single repository-wide file does not fit three independently citable seed solutions."
+    "notes": "Produced and verified in the Undone Science project. No independent person has reviewed the solution."
   }
 }
