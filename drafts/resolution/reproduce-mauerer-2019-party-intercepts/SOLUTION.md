@@ -11,10 +11,12 @@ Variability of Party Intercepts in the Spatial Valence Approach" (Political
 Analysis; Harvard Dataverse doi:10.7910/DVN/PIV1KX), had failed in the
 large-scale re-execution study of Trisovic et al. (2022, *Scientific Data*).
 The repaired script now runs offline in a pinned R 4.4.2 environment and
-reproduces all 50 values of Table 1, plus its footer (N, log-likelihood, AIC,
-BIC), with a largest relative difference from the deposited `Table1.txt` of
-**1.7 × 10⁻¹⁴**. About seven years of R package evolution later, the
-published table holds exactly, once the problem below is fixed.
+reproduces all 50 values, plus the footer (N, log-likelihood, AIC, BIC), of the
+deposited `Table1.txt`, with a largest relative difference of
+**1.7 × 10⁻¹⁴**. About seven years of R package evolution later, the deposited
+code and data still produce the deposited table, once the problem below is
+fixed. The comparison is with that file, not with the table printed in the
+article.
 
 ## Method
 
@@ -35,6 +37,8 @@ offline, from a pinned CRAN snapshot, in the order given in `vendor/ORDER`.
 
 ## Limitations
 
+- The output is compared with the deposited `Table1.txt`, not with the table
+  printed in the article.
 - Only the part of the script that produces Table 1 (lines 1–178 of 631) was
   run; Figure 1 (simulations and plots for gender, worker and west
   subgroups) is out of scope for this problem and was not attempted.
