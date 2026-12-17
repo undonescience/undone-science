@@ -23,7 +23,9 @@ Nothing else changed. In particular, the following stay as in the original:
 
 ## Result
 
-**Table 1 is identical** to the deposited one, character for character. That
+**Table 1 is identical** to the deposited `table1.csv`, character for character.
+The comparisons here are with the deposited files, not with the tables printed in
+the article. That
 includes the bootstrap standard errors and p values, even though they come
 from parallel simulations: with the author's seed and RNG settings, the
 parallel streams are still reproducible.
@@ -72,4 +74,4 @@ For the authors or for Dataverse:
   must be downloaded;
 - record the poweRlaw version used.
 
-With those two changes the published Table 1 reproduces exactly.
+With those two changes the script should regenerate the deposited `table1.csv`.
