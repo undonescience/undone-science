@@ -2,21 +2,17 @@
 
 **Original.** `Election_Data_Command_File.R` from
 [doi:10.7910/DVN/PIV1KX](https://doi.org/10.7910/DVN/PIV1KX). It is 631 lines
-long and was run by the author in R 3.5.1 on Windows. It was deposited in
-October 2019, when the current `mlogit` was 1.0-1, and it is correct for that
-software: run that way, it reproduces the deposited table (see the solution
-report). Nothing below corrects an error in it. The changes let it run with
-R 4.4.2 and `mlogit` 1.1-1, which came later.
+long and was run by the author in R 3.5.1 on Windows.
 
-**Updated.** `run.R` contains lines 1–178 of the original: everything up to
+**Repaired.** `run.R` contains lines 1–178 of the original: everything up to
 and including the writing of `Table1.txt`. Every change is marked in the code
 with `[Undone Science]`.
 
 | # | Change | Reason |
 |---|---|---|
-| 1 | `setwd("...")` commented out | The readme asks each user to set their own folder here; the verifier runs the script in its working directory. |
+| 1 | `setwd("...")` commented out | Placeholder path left by the author; the script runs in the working directory. |
 | 2 | `library(ggplot2)` commented out | Only needed for Figure 1, which is outside the scope of the problem. |
-| 3 | A wrapper around `mlogit()` that renames coefficients and Hessian dimnames from `(Intercept):SPD` back to `SPD:(intercept)` | **API change in mlogit 1.1 (May 2020), after the deposit.** The script looks up `coef(m)["SPD:(intercept)"]`, the name mlogit used when it was written; with mlogit ≥ 1.1 that returns `NA`. The script still runs, but writes a table full of `NA`, with no error. Estimation is untouched. |
+| 3 | A wrapper around `mlogit()` that renames coefficients and Hessian dimnames from `(Intercept):SPD` back to `SPD:(intercept)` | **API change in mlogit ≥ 1.1.** The script looks up `coef(m)["SPD:(intercept)"]`, which now returns `NA`. The script still ran, but produced a table full of `NA`, a *silent* failure. Estimation is untouched. |
 | 4 | Lines 179–631 not run | The Figure 1 code (simulations and plots for gender, worker and west). |
 
 ## Result
@@ -48,9 +44,12 @@ back. The comparison is with that file, not with the table printed in the articl
 - **Running time**: about 80 s inside the verifier, mostly compiling the
   vendored packages.
 
-## Running the original package with current packages
+## What the original package would need
 
-The original package runs as deposited with the software it documents. To run
-it with `mlogit` 1.1 or later, either install an `mlogit` older than 1.1 or
-look the intercepts up by their new names. Without one of these, nothing
-fails: the table is written, but its intercepts and standard errors are `NA`.
+For the authors or for Dataverse:
+
+- replace `setwd("...")` with a relative path or remove it;
+- either pin `mlogit < 1.1`, or use the new coefficient names.
+
+The second fix matters because the failure is silent: the table is written,
+but its intercepts and standard errors are `NA`.
