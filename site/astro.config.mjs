@@ -7,4 +7,9 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
+  // Articles that changed slug: keep the old address working.
+  redirects: {
+    '/articles/repairing-a-replication-package/': '/articles/updating-a-replication-package/',
+    '/es/articles/repairing-a-replication-package/': '/es/articles/updating-a-replication-package/',
+  },
 });
