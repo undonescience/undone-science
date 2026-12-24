@@ -1,0 +1,177 @@
+outcome,strategy,study,ref,year,events,total
+early,clinical,Mamouri,26,2003,207,6575
+early,clinical,Hesaraki,27,2017,32,1400
+early,clinical,Goss,28,2002,100,5166
+early,clinical,Burger,29,1990,140,14264
+early,clinical,Yiv,30,1997,173,19622
+early,clinical,Sharpe,31,2005,1281,176427
+early,clinical,Ishikawa,32,2008,13,2083
+early,clinical,Azzopardi,33,2017,1878,302666
+early,clinical,Ang,34,1997,96,20295
+early,clinical,Chotigavanichaya,35,2012,2,3396
+early,selective,Güler,36,2016,575,4782
+early,selective,Gyurkovits,37,2019,54,1636
+early,selective,Moosa,38,2009,101,3786
+early,selective,Giannakopoulou,39,2002,65,6140
+early,selective,Geertsema,40,2018,35,3536
+early,selective,Donnelly,41,2015,561,75856
+early,selective,Clarke,42,2012,774,107440
+early,selective,Studer,43,2016,777,114155
+early,selective,Kural,44,2019,56,9758
+early,selective,Wilf-Miron,5,2017,625,115918
+early,selective,Wenger,45,2013,111,22517
+early,selective,Phelan,46,2014,33,8317
+early,selective,Zenios,47,2000,57,14625
+early,selective,Woodacre,48,2016,113,37233
+early,selective,Walter,49,1992,4,1772
+early,selective,Paton,50,2005,77,34723
+early,selective,Degnan,4,2021,6808,4126060
+early,selective,Tong,51,2011,33,31005
+early,selective,Kishore Kumar,52,2016,20,23295
+early,selective,Den,53,2021,1879,3117610
+early,selective,Sirisabya,54,2019,4,24825
+early,universal,Kokavec and Bialik,55,2007,231,2178
+early,universal,Bache,56,2003,2961,29323
+early,universal,Cervone de Martino,57,1994,95,1000
+early,universal,Bialik and Berant,58,1997,1009,11249
+early,universal,Bialik,18,1999,613,9030
+early,universal,Bhalvani and Madhuri,59,2011,57,1000
+early,universal,Çekiç,60,2015,55,1162
+early,universal,Vafaee,1,2017,50,1073
+early,universal,Boere-Boonekamp,61,1998,77,2066
+early,universal,Wirth,62,2004,453,12331
+early,universal,Peled,63,2008,658,18067
+early,universal,Peled,64,2008,1652,45497
+early,universal,Rosendahl,65,1996,123,3613
+early,universal,Arti,66,2013,180,5701
+early,universal,Gharehdaghi,67,2011,36,1300
+early,universal,Schams,68,2017,291,11820
+early,universal,Colta,19,2016,20,1021
+early,universal,Treiber,22,2008,324,17393
+early,universal,Köse,20,2006,18,975
+early,universal,Buonsenso,69,2021,37,2000
+early,universal,Lange,70,2017,46,2534
+early,universal,Munkhuu,21,2013,100,8356
+early,universal,Krolo,71,2003,15,2010
+early,universal,Puol,72,1998,32,4568
+early,universal,Treiber,23,2021,118,21676
+early,universal,Olsen,8,2018,19,4245
+early,universal,Kolb,73,2015,11,2678
+early,universal,Riboni,74,2003,30,8896
+early,universal,Mureşan,75,2019,2,847
+nonoperative,clinical,Goss,28,2002,100,5166
+nonoperative,clinical,Burger,29,1990,140,14264
+nonoperative,clinical,Sharpe,31,2005,1281,176427
+nonoperative,clinical,Pollet,76,2016,970,258499
+nonoperative,clinical,Chotigavanichaya,35,2012,2,3396
+nonoperative,selective,Milligan and Cosgrove,77,2020,2027,170580
+nonoperative,selective,Giannakopoulou,39,2002,63,6140
+nonoperative,selective,Clarke,42,2012,774,107440
+nonoperative,selective,Studer,43,2016,777,114155
+nonoperative,selective,Wilf-Miron,5,2017,625,115918
+nonoperative,selective,Walter,49,1992,9,1772
+nonoperative,selective,Reidy,78,2019,114,23112
+nonoperative,selective,Wenger,45,2013,111,22517
+nonoperative,selective,Phelan,46,2014,33,8317
+nonoperative,selective,Woodacre,48,2016,147,37233
+nonoperative,selective,Zenios,47,2000,57,14625
+nonoperative,selective,Tyagi,79,2016,12,3618
+nonoperative,selective,Güler,36,2016,14,4782
+nonoperative,selective,Moosa,38,2009,11,3786
+nonoperative,selective,Gyurkovits,37,2019,4,1636
+nonoperative,selective,Paton,50,2005,77,34723
+nonoperative,selective,Kural,44,2019,19,9758
+nonoperative,selective,Tong,51,2011,30,31005
+nonoperative,selective,Den,53,2021,1879,3117610
+nonoperative,selective,Kishore Kumar,52,2016,2,23295
+nonoperative,universal,Rosendahl,65,1996,123,3613
+nonoperative,universal,Boere-Boonekamp,61,1998,55,2066
+nonoperative,universal,Schams,68,2017,291,11820
+nonoperative,universal,Munkhuu,21,2013,188,8356
+nonoperative,universal,Olsen,8,2018,90,4245
+nonoperative,universal,Treiber,22,2008,324,17393
+nonoperative,universal,Köse,20,2006,17,975
+nonoperative,universal,Çekiç,60,2015,16,1162
+nonoperative,universal,Bialik,18,1999,90,9030
+nonoperative,universal,Kokavec and Bialik,55,2007,21,2178
+nonoperative,universal,Biedermann,80,2018,209,27808
+nonoperative,universal,Puol,72,1998,30,4568
+nonoperative,universal,Riboni,74,2003,55,8896
+nonoperative,universal,Gharehdaghi,67,2011,8,1300
+nonoperative,universal,Peled,63,2008,78,18067
+nonoperative,universal,Bache,56,2003,93,29323
+nonoperative,universal,Treiber,23,2021,56,21676
+nonoperative,universal,Bhalvani and Madhuri,59,2011,1,1000
+operative,clinical,Lisle,82,2012,17,30000
+operative,clinical,Ang,34,1997,6,20295
+operative,clinical,Burger,29,1990,0,14264
+operative,selective,Milligan and Cosgrove,77,2020,216,170580
+operative,selective,Phelan,46,2014,9,8317
+operative,selective,Maxwell,85,2002,154,173746
+operative,selective,Clarke,42,2012,74,107440
+operative,selective,Studer,43,2016,70,114155
+operative,selective,Gyurkovits,37,2019,1,1636
+operative,selective,Paton,50,2005,19,34723
+operative,selective,McAllister,88,2018,43,81387
+operative,selective,Zenios,47,2000,7,14625
+operative,selective,Woodacre,48,2016,16,37233
+operative,selective,Giannakopoulou,39,2002,2,6140
+operative,selective,Talbot,6,2017,18,64670
+operative,selective,Tyagi,79,2016,1,3618
+operative,selective,Moosa,38,2009,1,3786
+operative,selective,Kural,44,2019,1,9758
+operative,selective,Kishore Kumar,52,2016,2,23295
+operative,universal,Wirth,62,2004,32,12331
+operative,universal,Treiber,22,2008,19,17393
+operative,universal,Köse,20,2006,1,975
+operative,universal,Biedermann,80,2018,25,27808
+operative,universal,Sepúlveda,89,2021,961,1479308
+operative,universal,Von Kries,90,2003,1029,3957692
+operative,universal,Treiber,23,2021,5,21676
+operative,universal,Riboni,74,2003,1,8896
+operative,universal,Peled,63,2008,2,18067
+operative,universal,Bache,56,2003,2,29323
+operative,universal,Olsen,8,2018,0,4245
+late,clinical,Burger,29,1990,145,14264
+late,clinical,Bjerkreim and Johansen,81,1987,197,82574
+late,clinical,Pollet,76,2016,499,258499
+late,clinical,Yiv,30,1997,33,19622
+late,clinical,Lisle,82,2012,17,30000
+late,clinical,Azzopardi,33,2017,67,302666
+late,clinical,Sharpe,31,2005,27,176427
+late,clinical,Barik,83,2021,32,223776
+late,clinical,Wenger,84,2019,126,1013589
+late,clinical,Goss,28,2002,0,5166
+late,selective,Geertsema,40,2018,46,3536
+late,selective,Güler,36,2016,39,4782
+late,selective,Donnelly,41,2015,451,75856
+late,selective,Milligan and Cosgrove,77,2020,713,170580
+late,selective,Phelan,46,2014,23,8317
+late,selective,Broadhurst,87,2019,754,589062
+late,selective,Reidy,78,2019,27,23112
+late,selective,Studer,43,2016,111,114155
+late,selective,Woodacre,48,2016,35,37233
+late,selective,Maxwell,85,2002,154,173746
+late,selective,Kamath,86,2007,29,51166
+late,selective,Clarke,42,2012,37,107440
+late,selective,Talbot,6,2017,18,64670
+late,selective,Tyagi,79,2016,1,3618
+late,selective,Paton,50,2005,8,34723
+late,selective,Den,53,2021,480,3117610
+late,selective,Kural,44,2019,1,9758
+late,selective,Tong,51,2011,3,31005
+late,selective,Gyurkovits,37,2019,0,1636
+late,selective,Moosa,38,2009,0,3786
+late,selective,Kishore Kumar,52,2016,0,23295
+late,universal,Boere-Boonekamp,61,1998,17,2066
+late,universal,Puol,72,1998,6,4568
+late,universal,Riboni,74,2003,10,8896
+late,universal,Treiber,22,2008,19,17393
+late,universal,Cervone de Martino,57,1994,1,1000
+late,universal,Olsen,8,2018,2,4245
+late,universal,Schams,68,2017,1,11820
+late,universal,Treiber,23,2021,1,21676
+late,universal,Köse,20,2006,0,975
+late,universal,Munkhuu,21,2013,0,8356
+late,universal,Biedermann,80,2018,0,27808
+late,universal,Bache,56,2003,0,29323

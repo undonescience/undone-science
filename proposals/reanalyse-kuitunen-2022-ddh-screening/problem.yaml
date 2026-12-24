@@ -1,0 +1,134 @@
+schema_version: 1
+id: reanalyse-kuitunen-2022-ddh-screening
+title: "Universal versus selective ultrasound screening and late hip dysplasia: reanalysis of a 2022 meta-analysis"
+status: proposed
+statement: >-
+  Kuitunen et al. (JAMA Network Open 2022, doi:10.1001/jamanetworkopen.2022.27638) pooled
+  76 studies of newborn screening for developmental dysplasia of the hip (DDH) and compared
+  clinical, selective ultrasound and universal ultrasound screening by looking at whether
+  confidence intervals overlap. They gave no estimate of the difference between strategies,
+  and several rows of the late-detection figure do not match the studies they cite. Write a
+  program that reads study-level counts (dataset, outcome, strategy, ref, events, total) and
+  fits, by maximum likelihood, one random-effects logistic model per dataset, outcome and
+  strategy: events_i ~ Binomial(total_i, p_i), logit(p_i) = mu + u_i, u_i ~ Normal(0, tau^2).
+  It reports the pooled incidence per 1000, defined as 1000 times the inverse logit of mu,
+  with its 95 % Wald interval and, for late
+  detection, the universal versus selective odds ratio with its 95 % interval and the
+  likelihood-ratio p value. Apply it to three versions of the data fixed in this proposal:
+  as published, with four documented corrections, and with a stricter definition of a late
+  case. Report how the comparison changes between them. The comparison is an association between
+  groups of studies, not a causal effect.
+
+why_it_matters:
+  impact: >-
+    Countries disagree on whether every newborn should have a hip ultrasound. Late-detected
+    DDH more often needs surgery, so the late-detection rate is central to that decision.
+    This meta-analysis has been cited more than 100 times. An explicit
+    estimate of the difference, its uncertainty, and its sensitivity to a handful of
+    misclassified studies tells the people who review the evidence how much weight it can bear.
+  beneficiaries:
+    - name: "Kuitunen and co-authors, and readers of the meta-analysis"
+      how_it_helps: "Shows whether the published pooled values are reproducible, and what the documented corrections change."
+      public_channel: "https://pubpeer.com/"
+    - name: "UK National Screening Committee, which lists DDH among the conditions it reviews"
+      how_it_helps: "An open, rerunnable estimate of universal versus selective screening for its next evidence review."
+      public_channel: "https://view-health-screening-recommendations.service.gov.uk/developmental-dislocation-of-the-hip/"
+
+prior_art:
+  summary: >-
+    Kuitunen et al. pooled each strategy separately (R package meta, function metaprop,
+    generalized linear mixed model) and published 12 pooled incidences. Three other meta-analyses ask the same
+    question with other studies and methods, and do not agree on the statistical evidence:
+    Laborie et al. 2023 (late detection, p = 0.047 for the difference between strategies),
+    Cheok et al. 2023 (0.10 versus 0.45 per 1000, universal versus selective) and Miller et
+    al. 2026 (0.25 versus 0.59 per 1000, p = 0.243). None of them reanalyses the Kuitunen
+    dataset or examines its rows.
+  links:
+    - "https://doi.org/10.1001/jamanetworkopen.2022.27638"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC9389349/"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC10497659/"
+    - "https://doi.org/10.1302/0301-620x.105b2.bjj-2022-0896.r1"
+    - "https://doi.org/10.2106/jbjs.rvw.26.00126"
+  not_solved_evidence: >-
+    On 2026-12-24, Europe PMC, Crossref, GitHub, a web search and the titles of 111 citing
+    works in Semantic Scholar showed no correction, comment or reanalysis of this
+    meta-analysis. The maintainer also opened the article's page on the journal's site and saw no
+    comments or published correction.
+
+contract:
+  type: reproducible-computation
+  acceptance: >-
+    The verifier writes input.csv with the three real versions of the data and six datasets
+    simulated with a new random seed at each verification, and runs Rscript run.R once
+    (no network; run.R has 60 minutes, and the whole run stage, with the installation of
+    vendored packages, 120). It then recomputes every value from input.csv with its own
+    implementation (base R, adaptive Gauss-Hermite quadrature with 40 nodes) and compares.
+    On the log-odds scale, pooled incidences, their limits and the odds ratio must be within
+    0.05, and the limits of the odds ratio within 0.10. The likelihood-ratio p value must be
+    within 0.01. Intervals are not compared when the
+    verifier's fitted tau is below 0.1 or it cannot compute a standard error. All values of
+    all nine datasets must pass. Agreement with the 12 published estimates is reported but is
+    not a condition. REPORT.md must contain a table row for each of the three
+    real versions with its odds ratio, limits and p value, within the same tolerances (0.01 more
+    for rounding). The verifier does not judge the rest of its text.
+  verifier:
+    image: "rocker/r-ver:4.4.2@sha256:df26749182af64d5263bf64149d51a427b476ed28c4e046997143be3f97fdd7c"
+    path: verifier
+    command: ["Rscript", "/verifier/verify.R"]
+    timeout_minutes: 20
+    prepare:
+      command: ["Rscript", "/verifier/prepare.R"]
+      timeout_minutes: 5
+    run:
+      command: ["Rscript", "/verifier/run_stage.R"]
+      timeout_minutes: 120
+  failing_example: examples/failing
+  tolerance:
+    absolute: 0.05
+
+data:
+  - name: "Figure 1 of Kuitunen et al. 2022 (early detection)"
+    url: "https://pmc-oa-opendata.s3.amazonaws.com/PMC9389349.1/jamanetwopen-e2227638-g001.jpg"
+    filename: figure1-early.jpg
+    license: CC-BY-4.0
+    sha256: "d799aa6cd6a639a9e4a0d124318a800ba2a3bda95e2447cde4fde5648ded1c55"
+    citation: "Kuitunen I, Uimonen MM, Haapanen M, Sund R, Helenius I, Ponkilainen VT. JAMA Netw Open 2022;5(8):e2227638. doi:10.1001/jamanetworkopen.2022.27638"
+  - name: "Figure 3 of Kuitunen et al. 2022 (nonoperative treatment)"
+    url: "https://pmc-oa-opendata.s3.amazonaws.com/PMC9389349.1/jamanetwopen-e2227638-g003.jpg"
+    filename: figure3-nonoperative.jpg
+    license: CC-BY-4.0
+    sha256: "084b584395132f848f9528bf13c3a07645ed43d006628880aff70de8ea7340fd"
+    citation: "Kuitunen et al. 2022, as above."
+  - name: "Figure 4 of Kuitunen et al. 2022 (late detection)"
+    url: "https://pmc-oa-opendata.s3.amazonaws.com/PMC9389349.1/jamanetwopen-e2227638-g004.jpg"
+    filename: figure4-late.jpg
+    license: CC-BY-4.0
+    sha256: "47cdda5c2b9488c9b5a985f8d7ed14500c385abef87ab0e96675d050b3599136"
+    citation: "Kuitunen et al. 2022, as above."
+  - name: "Figure 5 of Kuitunen et al. 2022 (operative treatment)"
+    url: "https://pmc-oa-opendata.s3.amazonaws.com/PMC9389349.1/jamanetwopen-e2227638-g005.jpg"
+    filename: figure5-operative.jpg
+    license: CC-BY-4.0
+    sha256: "ce0595d581430946a8c05586007b6a02a0a850dd6983bffcb889ad4166e44e0f"
+    citation: "Kuitunen et al. 2022, as above."
+
+compute:
+  fits_ci: true
+  gpu: false
+  estimate: "minutes on a laptop: 24 small models and 9 joint fits"
+
+difficulty: null
+
+ethics:
+  no_personal_data: true
+  no_dangerous_dual_use: true
+  no_individual_medical_or_legal_advice: true
+  no_persuasion_of_real_people: true
+  no_unsupervised_real_world_actions: true
+  notes: >-
+    Only published, aggregated counts are used. The result is about how strong one body of
+    evidence is. It is not advice about screening or treating any child.
+
+proposer: undonescience
+created: 2026-12-24
+tags: [reanalysis, medicine, meta-analysis, screening, hip-dysplasia, r]
