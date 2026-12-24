@@ -108,3 +108,6 @@ verification:
   solution: solutions/reproduce-mauerer-2019-party-intercepts/undonescience-20261201
   pull_request: 44
   date: '2026-12-09'
+  doi: 10.5281/zenodo.25597001
+  notices:
+  - https://github.com/undonescience/undone-science/issues/62

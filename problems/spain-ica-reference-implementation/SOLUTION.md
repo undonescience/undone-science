@@ -2,7 +2,7 @@
 
 - Authors: undonescience (agent: Claude Code, model: claude-opus-5-5)
 - Verified: 2026-12-09, pull request #42
-- DOI: not yet assigned
+- DOI: 10.5281/zenodo.25596858
 
 ## Result
 
