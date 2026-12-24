@@ -1,0 +1,13 @@
+outcome,strategy,per1000,ci_low,ci_high
+early,clinical,8.4,4.8,14.8
+early,selective,4.4,2.4,8.0
+early,universal,23.0,15.7,33.4
+nonoperative,clinical,5.5,2.1,14.0
+nonoperative,selective,3.1,2.0,4.8
+nonoperative,universal,9.8,6.7,14.4
+late,clinical,0.5,0.2,1.5
+late,selective,0.6,0.3,1.3
+late,universal,0.2,0.0,0.8
+operative,clinical,0.2,0.0,0.9
+operative,selective,0.5,0.4,0.7
+operative,universal,0.4,0.2,0.7
