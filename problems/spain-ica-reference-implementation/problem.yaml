@@ -98,3 +98,6 @@ verification:
   solution: solutions/spain-ica-reference-implementation/undonescience-20261201
   pull_request: 42
   date: '2026-12-09'
+  doi: 10.5281/zenodo.25596858
+  notices:
+  - https://github.com/undonescience/undone-science/issues/61
