@@ -21,10 +21,11 @@ A candidate is admitted when:
   - at least one approval suggests a difficulty ("difficulty: N"). The
     admitted difficulty is the median of the suggestions.
 
-Founder exception (GOVERNANCE.md, "Founder proposals while there are no
-reviewers"): a maintainer's own proposal pull request that cannot be approved
-the normal way may be admitted on their own approval, under stricter
-conditions, until there are enough established reviewers.
+Founder exception (GOVERNANCE.md, "The maintainer's own problems"): a
+maintainer's own proposal pull request that cannot be approved the normal way
+may be admitted on their own approval, under other conditions, until there are
+enough established reviewers. The approving comment must have the lines in
+founder_exception.required_lines, such as "REVIEW: ...".
 
 An "APPROVE:" from anyone who is neither a maintainer nor an established
 reviewer is ignored altogether.
@@ -57,7 +58,6 @@ import yaml  # noqa: E402
 DIFFICULTY = re.compile(r"difficulty\s*[:=]\s*(\d{1,2})\b", re.IGNORECASE)
 COMMIT = re.compile(r"commit\s*[:=]\s*([0-9a-f]{7,40})\b", re.IGNORECASE)
 NO_DIFFICULTY_MARK = "<!-- admit:no-difficulty -->"
-PROBE = re.compile(r"^PROBE:[ \t]*\S", re.MULTILINE)
 UNREVIEWED_KEY = "admitted_without_review"   # set in problem.yaml under the founder exception
 
 
@@ -114,6 +114,11 @@ class FounderContext:
     """What the founder exception depends on beyond the proposal itself."""
     established: int               # established reviewers who are not maintainers
     unresolved: int                # problems admitted under the exception and not yet resolved or closed
+
+
+def has_line(body: str, key: str) -> bool:
+    """Whether the comment has a line "KEY: something"."""
+    return re.search(rf"^{re.escape(key)}:[ \t]*\S", body, re.MULTILINE) is not None
 
 
 def founder_candidate(c: Candidate, params: dict, maintainers: set[str]) -> bool:
@@ -176,8 +181,11 @@ def decide(c: Candidate, params: dict, now: dt.datetime, maintainers: set[str], 
         approvers = sorted({e.author for e in eligible}, key=str.lower)
         if not own:
             reasons.append("founder exception: no maintainer approval")
-        elif not any(PROBE.search(e.body) for e in own):
-            reasons.append("founder exception: the maintainer's approval has no 'PROBE:' line")
+        else:
+            # All in one comment: lines spread over several approvals do not add up.
+            required = exc["required_lines"]
+            missing = min(([k for k in required if not has_line(e.body, k)] for e in own), key=len)
+            reasons += [f"founder exception: the maintainer's approval has no '{k}:' line" for k in missing]
         if founder.unresolved >= exc["max_unresolved"]:
             reasons.append(f"founder exception: {founder.unresolved} of {exc['max_unresolved']} "
                            "unreviewed problems are still unresolved")

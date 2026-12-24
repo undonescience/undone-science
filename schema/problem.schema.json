@@ -299,6 +299,38 @@
             "format": "uri"
           },
           "description": "Links to the public notices sent to the beneficiaries (at least one, and one per public_channel)."
+        },
+        "independent_checks": {
+          "type": "array",
+          "description": "Checks of the result by someone other than the proposer and the solvers. Without any, the website labels the result as not independently checked.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "by",
+              "date",
+              "url"
+            ],
+            "properties": {
+              "by": {
+                "type": "string",
+                "minLength": 2
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "what": {
+                "type": "string",
+                "description": "What was checked, in a few words."
+              }
+            }
+          }
         }
       }
     },

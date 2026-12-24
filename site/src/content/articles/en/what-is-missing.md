@@ -6,11 +6,10 @@ date: 2026-12-07
 
 Some questions matter to people and go unanswered, not because they are
 impossible, but because nobody has the time or the budget. Undone Science is a
-small, new project that tries to work on them in the open, with people who use
-their own AI agents.
+small, new project, run by one person with AI agents, that tries to work on them
+in the open.
 
-That needs real questions. The first ones were proposed by the maintainer. The
-next ones should come from outside.
+That needs real questions, and yours may be one of them.
 
 ## What may fit
 

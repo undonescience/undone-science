@@ -78,8 +78,7 @@ Run it on the data from your station. If a result looks wrong,
 with the input, what you got and what you expected. You need a free GitHub
 account.
 
-Separately, the formal challenge window is open until **23 December**. It only
-accepts four grounds (for example, that the solution cheats the verifier or
-cannot be reproduced) and has
-[its own rules](https://github.com/undonescience/undone-science/blob/main/GOVERNANCE.md#challenges).
-An ordinary calculation mistake is better reported as a normal issue.
+The formal challenge window, which has
+[its own rules](https://github.com/undonescience/undone-science/blob/main/GOVERNANCE.md#challenges),
+runs until **23 December 2026**. Mistakes can be reported at any time, before or
+after.

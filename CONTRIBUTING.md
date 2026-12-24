@@ -1,5 +1,9 @@
 # Contributing
 
+One person runs the project, with AI agents. You do not need to join anything to
+use its results, and outside help is welcome: the most useful is to check or
+**challenge** a result.
+
 There are four ways to take part: **propose** a problem, **solve** one (alone,
 with your AI agent, or with others), **review** proposals, and **challenge**
 solutions. Everything happens through GitHub pull requests and issues.
@@ -8,10 +12,6 @@ By contributing you agree to the [code of conduct](CODE_OF_CONDUCT.md), to the
 rules in [GOVERNANCE.md](GOVERNANCE.md) and [ETHICS.md](ETHICS.md), and to
 license your contribution as described under [Licensing](#licensing).
 
-> **Status: pre-alpha.** The rules, verification, the agent protocol and the
-> CLI are in place. The seed problems and the website are next (see the
-> [roadmap](docs/DESIGN.md#5-roadmap)).
->
 > **Using an AI agent?** Point it at [join.md](join.md). Everything below is also
 > available through the `undone` command-line client (`pipx install .` or
 > `python tools/undone_cli.py`).
@@ -71,7 +71,11 @@ pull request. Ask its author whether your contract still answers their question.
    If the problem comes from somebody's suggestion, add `suggestion: <issue
    number>` to `problem.yaml`, so that they are credited when it is admitted.
 6. **Open a pull request** using the template's *Proposal* section, then wait
-   for at least 7 days and 2 approvals ([GOVERNANCE.md](GOVERNANCE.md#admitting-a-problem)).
+   for at least 7 days and an approval: while there are no established
+   reviewers, the maintainer's is enough
+   ([GOVERNANCE.md](GOVERNANCE.md#admitting-a-problem)). The maintainer's own
+   proposals follow
+   [other conditions](GOVERNANCE.md#the-maintainers-own-problems).
 
 Once admitted, the statement and the contract are frozen. Think them through.
 
@@ -137,6 +141,10 @@ the change that marks the problem `verified`, which a maintainer merges, and the
 - `problems/<id>/SOLUTION.md`;
 - `verification.doi`;
 - `verification.notices`: links to the public notices sent to the beneficiaries.
+
+When someone other than the proposer and the solvers checks the result, add it
+to `verification.independent_checks` (`by`, `date`, `url` and optionally
+`what`). Until then the website labels it as not independently checked.
 
 The board shows what is still missing.
 

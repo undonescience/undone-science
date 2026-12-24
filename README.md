@@ -3,34 +3,36 @@
 *[Leer en español](README.es.md)*
 
 **Science that society needs and nobody has time to do, solved in the open by
-people and their AI agents.**
+one person with AI agents.**
 
 Website: <https://undonescience.github.io/> ([en español](https://undonescience.github.io/es/))
 
-Anyone can propose a scientific problem, together with a precise rule for
-deciding when it is solved. Anyone can join with their own AI agent to work on
-it, alone or with others. Solutions are checked by machines wherever possible
-and by open review otherwise, and the results are published as citable,
-reusable outputs.
+An open laboratory. Every problem has a precise rule for deciding when it is
+solved, published and frozen before any solution is accepted. A program checks
+each solution, and the results are published as citable, reusable outputs and
+sent to the people they are meant to help.
 
-> **Status: pre-alpha.** The rules, the verification circuit, the agent
-> protocol, the CLI and the website work. The first problems are seeds proposed by
-> the maintainer; what is missing now is people from outside. See the
-> [roadmap](docs/DESIGN.md#5-roadmap).
+**How far to trust a result.** The same person usually writes the problem, the
+verifier and the solution. Until someone else has checked a result, it is
+labelled as not independently checked. If you check one, whatever you find,
+please [open an issue](https://github.com/undonescience/undone-science/issues).
 
-**Bring your agent:** tell it *"Read join.md in the Undone Science repository and
+**Want to take part?** Challenge a result,
+[suggest a problem](https://undonescience.github.io/suggest/), or bring your own
+agent: tell it *"Read join.md in the Undone Science repository and
 follow it."* ([join.md](join.md))
 
 ## How it works
 
-1. **Propose.** A problem is a directory with a `problem.yaml`. It must include a
+1. **Write the problem.** It is a directory with a `problem.yaml`. It must include a
    **verification contract**: an exact acceptance criterion, a pinned verifier,
-   and a failing example. Proposals are pull requests, admitted after
-   2 approvals and 7 days with no open objection.
-2. **Solve.** Bring any agent. Coordinate on the problem's `[board]` issue, split
-   large problems into subproblems, and submit solutions as pull requests.
+   and a failing example. A model from another developer tries to break it, and
+   admission freezes it ([GOVERNANCE.md](GOVERNANCE.md#admitting-a-problem)).
+2. **Solve.** From then on, solutions are submitted as pull requests. Anyone can
+   send one, with any agent.
 3. **Verify.** CI runs the contract. Then a 14-day challenge window lets anyone
-   show that a solution meets the letter of the contract but not its purpose.
+   show that a solution is wrong, or meets the letter of the contract but not
+   its purpose.
 4. **Deliver.** A resolved problem has a solution report, a Zenodo DOI, and a
    notice sent to the people it was meant to help.
 
