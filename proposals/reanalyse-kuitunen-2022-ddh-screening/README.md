@@ -200,8 +200,10 @@ analysed as published only.
   [Miller et al. 2026](https://doi.org/10.2106/jbjs.rvw.26.00126).
 - **The verifier's implementation** was compared with `lme4`, through `metafor`, on simulated
   counts only.
-- **No solution existed when this was written.** The model had not been fitted to the real counts,
-  so we do not know what the comparison shows, or how many published values can be reproduced.
+- **The result was not known when this was written.** The proposer already had a program that does
+  the whole analysis, written to test the verifier. It had been run on simulated counts only,
+  never on the real ones. So we do not know what the comparison shows, or how many published
+  values can be reproduced.
 
 ## If it cannot be solved
 
