@@ -1,7 +1,7 @@
 schema_version: 1
 id: reproduce-mauerer-2019-party-intercepts
 title: "Reproduce Table 1 of Mauerer (2019, Political Analysis) from its deposited replication package"
-status: verified
+status: resolved
 statement: >-
   The replication package for Mauerer (2019), "The Neglected Role and
   Variability of Party Intercepts in the Spatial Valence Approach" (Political
@@ -18,14 +18,15 @@ why_it_matters:
     checked, yet in a systematic re-execution of more than 2,000 Dataverse
     replication packages, 74% of R files failed (Trisovic et al. 2022). Each
     package that is made to run again, with the changes documented, confirms
-    or questions a published result and shows what breaks over time (missing
-    working-directory paths, evolving package APIs). The repaired package can
-    be offered back to the authors and the journal.
+    or questions a published result and shows how a correct package can stop
+    running as the software around it changes (for example, evolving package
+    APIs). The updated script can be offered back to the authors and the
+    journal.
   beneficiaries:
     - name: "The article's author and readers of Political Analysis"
       how_it_helps: "Confirms (or questions) Table 1 with a package that runs today, with every change documented."
     - name: "Research software and reproducibility community (Harvard Dataverse, Trisovic et al.)"
-      how_it_helps: "A documented case of what breaks in deposited R code and how to fix it."
+      how_it_helps: "A documented case of how deposited R code is affected by later package changes, and how to adapt it."
 
 prior_art:
   summary: >-
@@ -77,7 +78,7 @@ data:
     license: CC0-1.0
     sha256: "6201c849c7601319313075885e0cdf6daddb300b8e23419d8908e10fad927a8d"
     citation: "Mauerer, Ingrid, 2019, Replication Code and Data for: The Neglected Role and Variability of Party Intercepts in the Spatial Valence Approach, Harvard Dataverse, doi:10.7910/DVN/PIV1KX"
-  - name: "Election_Data_Command_File.R (deposited original script, to be repaired)"
+  - name: "Election_Data_Command_File.R (deposited original script, to be updated)"
     url: "https://dataverse.harvard.edu/api/access/datafile/3597181"
     filename: Election_Data_Command_File.R
     license: CC0-1.0
@@ -107,3 +108,6 @@ verification:
   solution: solutions/reproduce-mauerer-2019-party-intercepts/undonescience-20261201
   pull_request: 44
   date: '2026-12-09'
+  doi: 10.5281/zenodo.25597001
+  notices:
+  - https://github.com/undonescience/undone-science/issues/62
